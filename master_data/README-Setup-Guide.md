@@ -8,15 +8,15 @@ Mục tiêu là giúp các thành viên trong nhóm có thể tự thiết lập
 
 ## 1. Technology Stack
 
-| Thành phần | Phiên bản / Công nghệ |
-|---|---|
-| ERP | Odoo Community 17.0 |
-| Database | PostgreSQL 15 |
-| Container | Docker |
-| Container Orchestration | Docker Compose |
-| Operating System | Windows 11 |
-| Custom Addons | Python, XML |
-| Master Data | CSV (UTF-8) |
+| Thành phần              | Phiên bản / Công nghệ |
+| ----------------------- | --------------------- |
+| ERP                     | Odoo Community 17.0   |
+| Database                | PostgreSQL 15         |
+| Container               | Docker                |
+| Container Orchestration | Docker Compose        |
+| Operating System        | Windows 11            |
+| Custom Addons           | Python, XML           |
+| Master Data             | CSV (UTF-8)           |
 
 ### 1.1. Yêu cầu môi trường
 
@@ -86,7 +86,7 @@ IS336.R12-90S-Coffee-Custom-Addons/
 └── docker-compose.yml
 ```
 
-*Lưu ý: Tên file trong ví dụ có thể khác với tên thực tế trong repository. Cần giữ đúng tên file CSV đang được nhóm sử dụng.*
+_Lưu ý: Tên file trong ví dụ có thể khác với tên thực tế trong repository. Cần giữ đúng tên file CSV đang được nhóm sử dụng._
 
 ---
 
@@ -145,14 +145,14 @@ volumes:
 
 **Giải thích các thành phần:**
 
-| Cấu hình | Ý nghĩa |
-|---|---|
-| `postgres:15` | Image PostgreSQL phiên bản 15 |
-| `odoo:17.0` | Image Odoo phiên bản 17 |
-| `depends_on` | Khai báo Odoo phụ thuộc vào PostgreSQL |
-| `8069:8069` | Ánh xạ cổng truy cập Odoo từ máy tính |
-| `db-data` | Lưu trữ dữ liệu PostgreSQL |
-| `odoo-data` | Lưu trữ dữ liệu của Odoo |
+| Cấu hình          | Ý nghĩa                                                 |
+| ----------------- | ------------------------------------------------------- |
+| `postgres:15`     | Image PostgreSQL phiên bản 15                           |
+| `odoo:17.0`       | Image Odoo phiên bản 17                                 |
+| `depends_on`      | Khai báo Odoo phụ thuộc vào PostgreSQL                  |
+| `8069:8069`       | Ánh xạ cổng truy cập Odoo từ máy tính                   |
+| `db-data`         | Lưu trữ dữ liệu PostgreSQL                              |
+| `odoo-data`       | Lưu trữ dữ liệu của Odoo                                |
 | `./custom_addons` | Đồng bộ thư mục custom addons từ máy tính vào container |
 
 **Lưu ý:** Các thông tin kết nối PostgreSQL trong file Compose phải thống nhất giữa hai service. Nếu repository đang sử dụng cấu hình khác hoặc file `.env`, hãy sử dụng cấu hình thực tế của repository thay vì ghi đè tùy tiện.
@@ -206,16 +206,16 @@ Tại màn hình Database Manager, chọn **Create Database**.
 
 Nhập các thông tin:
 
-| Trường | Giá trị |
-|---|---|
+| Trường          | Giá trị                                            |
+| --------------- | -------------------------------------------------- |
 | Master Password | Master password được cấu hình cho Database Manager |
-| Database Name | `90s_coffee` |
-| Email | Email tài khoản quản trị |
-| Password | Mật khẩu tài khoản quản trị |
-| Phone Number | Có thể để trống |
-| Language | English hoặc Vietnamese |
-| Country | Vietnam |
-| Demo Data | Không chọn |
+| Database Name   | `90s_coffee`                                       |
+| Email           | Email tài khoản quản trị                           |
+| Password        | Mật khẩu tài khoản quản trị                        |
+| Phone Number    | Có thể để trống                                    |
+| Language        | English hoặc Vietnamese                            |
+| Country         | Vietnam                                            |
+| Demo Data       | Không chọn                                         |
 
 Nhấn **Create Database**.
 
@@ -232,14 +232,14 @@ Sau khi tạo thành công, Odoo sẽ chuyển đến giao diện quản trị h
 
 Truy cập ứng dụng **Apps** và cài đặt các phân hệ cần thiết cho dự án.
 
-| Ứng dụng | Chức năng |
-|---|---|
-| Contacts | Quản lý khách hàng và nhà cung cấp |
-| Sales | Quản lý báo giá và đơn bán hàng |
-| Purchase | Quản lý yêu cầu báo giá và đơn mua hàng |
-| Inventory | Quản lý kho và tồn kho |
+| Ứng dụng      | Chức năng                                    |
+| ------------- | -------------------------------------------- |
+| Contacts      | Quản lý khách hàng và nhà cung cấp           |
+| Sales         | Quản lý báo giá và đơn bán hàng              |
+| Purchase      | Quản lý yêu cầu báo giá và đơn mua hàng      |
+| Inventory     | Quản lý kho và tồn kho                       |
 | Manufacturing | Quản lý sản xuất và định mức nguyên vật liệu |
-| Employees | Quản lý nhân viên |
+| Employees     | Quản lý nhân viên                            |
 
 Sau khi cài đặt, kiểm tra các ứng dụng đã xuất hiện trên giao diện chính.
 
@@ -354,6 +354,7 @@ Một số trường quan hệ như Product, Vendor, Customer, Location hoặc B
 ---
 
 ## 8. Danh sách các file Master Data
+
 ### 00 – Contact Tags
 
 **Mục đích:** Khởi tạo các nhãn phân loại khách hàng và nhà cung cấp.
@@ -439,11 +440,11 @@ Truy cập:
 
 Các Work Centers:
 
-| Tên | Mã | Chi phí/giờ |
-|---|---|---:|
-| Máy rang cà phê | WC-RANG | 120.000 VND |
-| Khu đóng gói | WC-DONGGOI | 60.000 VND |
-| Bàn kiểm tra chất lượng (QC) | WC-QC | 50.000 VND |
+| Tên                          | Mã         | Chi phí/giờ |
+| ---------------------------- | ---------- | ----------: |
+| Máy rang cà phê              | WC-RANG    | 120.000 VND |
+| Khu đóng gói                 | WC-DONGGOI |  60.000 VND |
+| Bàn kiểm tra chất lượng (QC) | WC-QC      |  50.000 VND |
 
 Import file:
 
@@ -529,20 +530,20 @@ Import file:
 
 Các bảng giá chính:
 
-| Bảng giá | Chính sách |
-|---|---|
-| Giá bán lẻ | Giá bán mặc định |
-| Giá VIP | Giảm 5% |
-| Giá Đại lý | Giảm 10% cho cà phê thành phẩm theo điều kiện số lượng |
-| Giá OEM - Rang gia công | Đơn giá theo sản lượng rang |
+| Bảng giá                | Chính sách                                             |
+| ----------------------- | ------------------------------------------------------ |
+| Giá bán lẻ              | Giá bán mặc định                                       |
+| Giá VIP                 | Giảm 5%                                                |
+| Giá Đại lý              | Giảm 10% cho cà phê thành phẩm theo điều kiện số lượng |
+| Giá OEM - Rang gia công | Đơn giá theo sản lượng rang                            |
 
 Đối với bảng giá OEM, cần kiểm tra các mức giá dịch vụ rang gia công:
 
-| Sản lượng tối thiểu | Giá |
-|---:|---:|
-| 30 kg | 10.000 VND/kg |
-| 90 kg | 8.000 VND/kg |
-| 1.000 kg | 6.000 VND/kg |
+| Sản lượng tối thiểu |           Giá |
+| ------------------: | ------------: |
+|               30 kg | 10.000 VND/kg |
+|               90 kg |  8.000 VND/kg |
+|            1.000 kg |  6.000 VND/kg |
 
 Lưu ý: Pricelist Rules cần được kiểm tra sau import. Nếu file chỉ tạo bảng giá mà chưa tạo đầy đủ quy tắc giá, cần bổ sung các quy tắc trực tiếp trên Odoo.
 
@@ -604,12 +605,12 @@ Nguyên tắc định mức:
 
 Các công đoạn sản xuất:
 
-| Công đoạn | Thời gian |
-|---|---:|
-| Rang cà phê | 30 phút |
-| Đóng gói 250g | 20 phút |
-| Đóng gói 1kg | 10 phút |
-| Kiểm tra chất lượng (QC) | 10 phút |
+| Công đoạn                | Thời gian |
+| ------------------------ | --------: |
+| Rang cà phê              |   30 phút |
+| Đóng gói 250g            |   20 phút |
+| Đóng gói 1kg             |   10 phút |
+| Kiểm tra chất lượng (QC) |   10 phút |
 
 Kiểm tra sau import:
 
@@ -665,10 +666,10 @@ Import file:
 
 File gồm 20 dòng dữ liệu với ba thông tin chính:
 
-| CSV Column | Odoo Field |
-|---|---|
-| Location | Location |
-| Product | Product |
+| CSV Column                    | Odoo Field       |
+| ----------------------------- | ---------------- |
+| Location                      | Location         |
+| Product                       | Product          |
 | Counted Quantity (01/07/2026) | Counted Quantity |
 
 Sau khi import:
@@ -825,14 +826,14 @@ Danh sách dữ liệu mẫu được quản lý riêng trong tài liệu/file `
 
 Sau khi hoàn tất các bước, cần kiểm tra lại dữ liệu trong từng phân hệ.
 
-| Phân hệ | Dữ liệu cần kiểm tra |
-|---|---|
-| Inventory | Product Categories, Products, Locations, Opening Stock |
-| Manufacturing | Work Centers, BoMs, Manufacturing Orders |
-| Contacts | Vendors, Customers |
-| Sales | Pricelists, Sales Orders |
-| Purchase | Purchase Orders |
-| Employees | Employee Records |
+| Phân hệ       | Dữ liệu cần kiểm tra                                   |
+| ------------- | ------------------------------------------------------ |
+| Inventory     | Product Categories, Products, Locations, Opening Stock |
+| Manufacturing | Work Centers, BoMs, Manufacturing Orders               |
+| Contacts      | Vendors, Customers                                     |
+| Sales         | Pricelists, Sales Orders                               |
+| Purchase      | Purchase Orders                                        |
+| Employees     | Employee Records                                       |
 
 ### 10.1. Kiểm tra tồn kho
 
