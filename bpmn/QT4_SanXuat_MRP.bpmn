@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_QT4_MRP_v2" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.53.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.20.0">
+  <bpmn:collaboration id="Collaboration_QT4_MRP_v2">
+    <bpmn:participant id="Participant_90sCoffee" name="Quy trình Sản xuất (Manufacturing MRP) - 90S Coffee" processRef="Process_QT4_MRP_v2" />
+    <bpmn:participant id="Participant_Purchase" name="Phân hệ Mua hàng (Purchase) &#38; Nhà cung cấp" processRef="Process_Purchase_Sub" />
+    <bpmn:messageFlow id="MsgFlow_Req_Purchase" name="Yêu cầu mua bổ sung NVL thiếu" sourceRef="Event_Throw_RFQ" targetRef="StartEvent_Pur" />
+    <bpmn:messageFlow id="MsgFlow_Deliver_NVL" name="NCC giao NVL về Kho 90S" sourceRef="EndEvent_Pur" targetRef="Event_Catch_NVL" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_QT4_MRP_v2" name="Quy trình Sản xuất Chi tiết 90S Coffee v2" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_QT4_v2">
+      <bpmn:lane id="Lane_Sales" name="NV tiếp nhận đơn (Sales)">
+        <bpmn:flowNodeRef>StartEvent_SO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Sales_Create_SO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Sales_Notify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Done</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Planner" name="Kế hoạch &#38; Điều độ SX (MRP Planner)">
+        <bpmn:flowNodeRef>StartEvent_Plan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Merge_Trigger</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Planner_Create_MO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Planner_Confirm_MO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Planner_Check_Avail</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Planner_Review</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_ERP" name="Hệ thống ERP (Odoo MRP)">
+        <bpmn:flowNodeRef>Task_ERP_Explode_BoM</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Stock_Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ERP_Flag_Shortage</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Event_Throw_RFQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ERP_Reserve_WO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ERP_Close_Cost</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Warehouse" name="Nhân viên Kho (Warehouse)">
+        <bpmn:flowNodeRef>Event_Catch_NVL</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_WH_Receive_NVL</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_WH_Pick_NVL</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Merge_Store</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_WH_Store_FG</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Production" name="Bộ phận Sản xuất (Xưởng Rang Xay)">
+        <bpmn:flowNodeRef>Task_Prod_WO1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Prod_WO2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_QC" name="Nhân viên Kiểm soát Chất lượng (QC)">
+        <bpmn:flowNodeRef>Task_QC_WO3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_QC_Result</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_QC_Scrap</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GW_Scrap_Action</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_SO" name="Nhận đơn hàng B2B từ khách">
+      <bpmn:outgoing>Flow_S01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_Sales_Create_SO" name="Tạo &#38; Xác nhận Đơn bán hàng (SO)">
+      <bpmn:incoming>Flow_S01</bpmn:incoming>
+      <bpmn:outgoing>Flow_S02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:startEvent id="StartEvent_Plan" name="Kế hoạch SX định kỳ / Tồn kho tối thiểu">
+      <bpmn:outgoing>Flow_P01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="GW_Merge_Trigger">
+      <bpmn:incoming>Flow_S02</bpmn:incoming>
+      <bpmn:incoming>Flow_P01</bpmn:incoming>
+      <bpmn:incoming>Flow_Rework_MO</bpmn:incoming>
+      <bpmn:outgoing>Flow_P02</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_Planner_Create_MO" name="Tạo dự thảo Lệnh SX (MO) &#38; Chọn BoM">
+      <bpmn:incoming>Flow_P02</bpmn:incoming>
+      <bpmn:outgoing>Flow_P03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Planner_Confirm_MO" name="Xác nhận Lệnh SX (Confirm MO)">
+      <bpmn:incoming>Flow_P03</bpmn:incoming>
+      <bpmn:outgoing>Flow_P04</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_ERP_Explode_BoM" name="Bung BoM &#38; Kiểm tra khả dụng NVL">
+      <bpmn:incoming>Flow_P04</bpmn:incoming>
+      <bpmn:outgoing>Flow_E01</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="GW_Stock_Check" name="Đủ NVL khả dụng?">
+      <bpmn:incoming>Flow_E01</bpmn:incoming>
+      <bpmn:outgoing>Flow_Stock_No</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Stock_Yes</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Task_ERP_Flag_Shortage" name="Cảnh báo đỏ (Not Available) &#38; Tính lượng thiếu">
+      <bpmn:incoming>Flow_Stock_No</bpmn:incoming>
+      <bpmn:outgoing>Flow_E02</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:intermediateThrowEvent id="Event_Throw_RFQ" name="Gửi yêu cầu mua bổ sung NVL">
+      <bpmn:incoming>Flow_E02</bpmn:incoming>
+      <bpmn:outgoing>Flow_E03</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_Throw_RFQ" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:intermediateCatchEvent id="Event_Catch_NVL" name="Nhận hàng NVL từ NCC">
+      <bpmn:incoming>Flow_E03</bpmn:incoming>
+      <bpmn:outgoing>Flow_W01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_Catch_NVL" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:userTask id="Task_WH_Receive_NVL" name="Kiểm đếm &#38; Nhập kho NVL (Validate Receipt)">
+      <bpmn:incoming>Flow_W01</bpmn:incoming>
+      <bpmn:outgoing>Flow_W02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Planner_Check_Avail" name="Kiểm tra lại khả dụng (Check Availability)">
+      <bpmn:incoming>Flow_W02</bpmn:incoming>
+      <bpmn:outgoing>Flow_P05</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_ERP_Reserve_WO" name="Giữ chỗ NVL (Available) &#38; Sinh Pick + Work Orders">
+      <bpmn:incoming>Flow_Stock_Yes</bpmn:incoming>
+      <bpmn:incoming>Flow_P05</bpmn:incoming>
+      <bpmn:outgoing>Flow_E04</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_WH_Pick_NVL" name="Xuất kho NVL sang Xưởng (Pick Components)">
+      <bpmn:incoming>Flow_E04</bpmn:incoming>
+      <bpmn:outgoing>Flow_W03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Prod_WO1" name="WO1: Rang cà phê (WC-RANG) [Start → Done]">
+      <bpmn:incoming>Flow_W03</bpmn:incoming>
+      <bpmn:outgoing>Flow_Pr01</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Prod_WO2" name="WO2: Đóng gói &#38; Dán tem (WC-DONGGOI) [Start → Done]">
+      <bpmn:incoming>Flow_Pr01</bpmn:incoming>
+      <bpmn:outgoing>Flow_Pr02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_QC_WO3" name="WO3: Kiểm tra chất lượng (WC-QC) [Start → Done]">
+      <bpmn:incoming>Flow_Pr02</bpmn:incoming>
+      <bpmn:outgoing>Flow_Q01</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_QC_Result" name="Đạt chuẩn QC?">
+      <bpmn:incoming>Flow_Q01</bpmn:incoming>
+      <bpmn:outgoing>Flow_QC_Pass</bpmn:outgoing>
+      <bpmn:outgoing>Flow_QC_Fail</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_QC_Scrap" name="Ghi nhận Phế phẩm (Scrap) trên Odoo">
+      <bpmn:incoming>Flow_QC_Fail</bpmn:incoming>
+      <bpmn:outgoing>Flow_Q02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="GW_Scrap_Action" name="Xử lý phần còn lại?">
+      <bpmn:incoming>Flow_Q02</bpmn:incoming>
+      <bpmn:outgoing>Flow_Partial_Good</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Rework_MO</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="GW_Merge_Store">
+      <bpmn:incoming>Flow_QC_Pass</bpmn:incoming>
+      <bpmn:incoming>Flow_Partial_Good</bpmn:incoming>
+      <bpmn:outgoing>Flow_W04</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_WH_Store_FG" name="Nhập kho Thành phẩm (Store Finished Product)">
+      <bpmn:incoming>Flow_W04</bpmn:incoming>
+      <bpmn:outgoing>Flow_W05</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_ERP_Close_Cost" name="Hoàn tất Produce All, Trừ tồn NVL &#38; Tính Cost Analysis">
+      <bpmn:incoming>Flow_W05</bpmn:incoming>
+      <bpmn:outgoing>Flow_E05</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Task_Planner_Review" name="Nghiệm thu MO &#38; Đối chiếu Cost Analysis">
+      <bpmn:incoming>Flow_E05</bpmn:incoming>
+      <bpmn:outgoing>Flow_P06</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Sales_Notify" name="Nhận thông báo TP sẵn sàng giao hàng">
+      <bpmn:incoming>Flow_P06</bpmn:incoming>
+      <bpmn:outgoing>Flow_S03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="EndEvent_Done" name="Hoàn tất quy trình SX">
+      <bpmn:incoming>Flow_S03</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_S01" sourceRef="StartEvent_SO" targetRef="Task_Sales_Create_SO" />
+    <bpmn:sequenceFlow id="Flow_S02" sourceRef="Task_Sales_Create_SO" targetRef="GW_Merge_Trigger" />
+    <bpmn:sequenceFlow id="Flow_P01" sourceRef="StartEvent_Plan" targetRef="GW_Merge_Trigger" />
+    <bpmn:sequenceFlow id="Flow_P02" sourceRef="GW_Merge_Trigger" targetRef="Task_Planner_Create_MO" />
+    <bpmn:sequenceFlow id="Flow_P03" sourceRef="Task_Planner_Create_MO" targetRef="Task_Planner_Confirm_MO" />
+    <bpmn:sequenceFlow id="Flow_P04" sourceRef="Task_Planner_Confirm_MO" targetRef="Task_ERP_Explode_BoM" />
+    <bpmn:sequenceFlow id="Flow_E01" sourceRef="Task_ERP_Explode_BoM" targetRef="GW_Stock_Check" />
+    <bpmn:sequenceFlow id="Flow_Stock_No" name="Không (Thiếu NVL)" sourceRef="GW_Stock_Check" targetRef="Task_ERP_Flag_Shortage" />
+    <bpmn:sequenceFlow id="Flow_Stock_Yes" name="Có (Đủ NVL)" sourceRef="GW_Stock_Check" targetRef="Task_ERP_Reserve_WO" />
+    <bpmn:sequenceFlow id="Flow_E02" sourceRef="Task_ERP_Flag_Shortage" targetRef="Event_Throw_RFQ" />
+    <bpmn:sequenceFlow id="Flow_E03" sourceRef="Event_Throw_RFQ" targetRef="Event_Catch_NVL" />
+    <bpmn:sequenceFlow id="Flow_W01" sourceRef="Event_Catch_NVL" targetRef="Task_WH_Receive_NVL" />
+    <bpmn:sequenceFlow id="Flow_W02" sourceRef="Task_WH_Receive_NVL" targetRef="Task_Planner_Check_Avail" />
+    <bpmn:sequenceFlow id="Flow_P05" sourceRef="Task_Planner_Check_Avail" targetRef="Task_ERP_Reserve_WO" />
+    <bpmn:sequenceFlow id="Flow_E04" sourceRef="Task_ERP_Reserve_WO" targetRef="Task_WH_Pick_NVL" />
+    <bpmn:sequenceFlow id="Flow_W03" sourceRef="Task_WH_Pick_NVL" targetRef="Task_Prod_WO1" />
+    <bpmn:sequenceFlow id="Flow_Pr01" sourceRef="Task_Prod_WO1" targetRef="Task_Prod_WO2" />
+    <bpmn:sequenceFlow id="Flow_Pr02" sourceRef="Task_Prod_WO2" targetRef="Task_QC_WO3" />
+    <bpmn:sequenceFlow id="Flow_Q01" sourceRef="Task_QC_WO3" targetRef="GW_QC_Result" />
+    <bpmn:sequenceFlow id="Flow_QC_Pass" name="Đạt chuẩn" sourceRef="GW_QC_Result" targetRef="GW_Merge_Store" />
+    <bpmn:sequenceFlow id="Flow_QC_Fail" name="Có lỗi / Phế phẩm" sourceRef="GW_QC_Result" targetRef="Task_QC_Scrap" />
+    <bpmn:sequenceFlow id="Flow_Q02" sourceRef="Task_QC_Scrap" targetRef="GW_Scrap_Action" />
+    <bpmn:sequenceFlow id="Flow_Partial_Good" name="Còn TP đạt (nhập kho)" sourceRef="GW_Scrap_Action" targetRef="GW_Merge_Store" />
+    <bpmn:sequenceFlow id="Flow_Rework_MO" name="Hỏng toàn bộ / Tạo MO bù" sourceRef="GW_Scrap_Action" targetRef="GW_Merge_Trigger" />
+    <bpmn:sequenceFlow id="Flow_W04" sourceRef="GW_Merge_Store" targetRef="Task_WH_Store_FG" />
+    <bpmn:sequenceFlow id="Flow_W05" sourceRef="Task_WH_Store_FG" targetRef="Task_ERP_Close_Cost" />
+    <bpmn:sequenceFlow id="Flow_E05" sourceRef="Task_ERP_Close_Cost" targetRef="Task_Planner_Review" />
+    <bpmn:sequenceFlow id="Flow_P06" sourceRef="Task_Planner_Review" targetRef="Task_Sales_Notify" />
+    <bpmn:sequenceFlow id="Flow_S03" sourceRef="Task_Sales_Notify" targetRef="EndEvent_Done" />
+  </bpmn:process>
+  <bpmn:process id="Process_Purchase_Sub" name="Quy trình Mua bổ sung NVL" isExecutable="false">
+    <bpmn:startEvent id="StartEvent_Pur" name="Nhận cảnh báo thiếu NVL">
+      <bpmn:outgoing>Flow_Pur01</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MsgDef_Pur_Start" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="Task_Pur_RFQ" name="Tạo Yêu cầu báo giá (RFQ) &#38; Chọn NCC">
+      <bpmn:incoming>Flow_Pur01</bpmn:incoming>
+      <bpmn:outgoing>Flow_Pur02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_Pur_PO" name="Xác nhận Đơn mua hàng (Confirm PO)">
+      <bpmn:incoming>Flow_Pur02</bpmn:incoming>
+      <bpmn:outgoing>Flow_Pur03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="EndEvent_Pur" name="NCC giao NVL về kho">
+      <bpmn:incoming>Flow_Pur03</bpmn:incoming>
+      <bpmn:messageEventDefinition id="MsgDef_Pur_End" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Pur01" sourceRef="StartEvent_Pur" targetRef="Task_Pur_RFQ" />
+    <bpmn:sequenceFlow id="Flow_Pur02" sourceRef="Task_Pur_RFQ" targetRef="Task_Pur_PO" />
+    <bpmn:sequenceFlow id="Flow_Pur03" sourceRef="Task_Pur_PO" targetRef="EndEvent_Pur" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_QT4_v2">
+    <bpmndi:BPMNPlane id="BPMNPlane_QT4_v2" bpmnElement="Collaboration_QT4_MRP_v2">
+      <bpmndi:BPMNShape id="Participant_90sCoffee_di" bpmnElement="Participant_90sCoffee" isHorizontal="true">
+        <dc:Bounds x="140" y="60" width="2360" height="980" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_QC_di" bpmnElement="Lane_QC" isHorizontal="true">
+        <dc:Bounds x="170" y="860" width="2330" height="180" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Production_di" bpmnElement="Lane_Production" isHorizontal="true">
+        <dc:Bounds x="170" y="700" width="2330" height="160" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Warehouse_di" bpmnElement="Lane_Warehouse" isHorizontal="true">
+        <dc:Bounds x="170" y="540" width="2330" height="160" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_ERP_di" bpmnElement="Lane_ERP" isHorizontal="true">
+        <dc:Bounds x="170" y="360" width="2330" height="180" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Planner_di" bpmnElement="Lane_Planner" isHorizontal="true">
+        <dc:Bounds x="170" y="200" width="2330" height="160" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Sales_di" bpmnElement="Lane_Sales" isHorizontal="true">
+        <dc:Bounds x="170" y="60" width="2330" height="140" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_SO_di" bpmnElement="StartEvent_SO">
+        <dc:Bounds x="230" y="112" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="210" y="155" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Sales_Create_SO_di" bpmnElement="Task_Sales_Create_SO">
+        <dc:Bounds x="310" y="90" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_Plan_di" bpmnElement="StartEvent_Plan">
+        <dc:Bounds x="230" y="262" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="206" y="305" width="84" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Merge_Trigger_di" bpmnElement="GW_Merge_Trigger" isMarkerVisible="true">
+        <dc:Bounds x="345" y="255" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Planner_Create_MO_di" bpmnElement="Task_Planner_Create_MO">
+        <dc:Bounds x="440" y="240" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Planner_Confirm_MO_di" bpmnElement="Task_Planner_Confirm_MO">
+        <dc:Bounds x="600" y="240" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ERP_Explode_BoM_di" bpmnElement="Task_ERP_Explode_BoM">
+        <dc:Bounds x="600" y="410" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Stock_Check_di" bpmnElement="GW_Stock_Check" isMarkerVisible="true">
+        <dc:Bounds x="775" y="425" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="766" y="395" width="68" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ERP_Flag_Shortage_di" bpmnElement="Task_ERP_Flag_Shortage">
+        <dc:Bounds x="880" y="410" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_Throw_RFQ_di" bpmnElement="Event_Throw_RFQ">
+        <dc:Bounds x="1052" y="432" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1032" y="395" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_Catch_NVL_di" bpmnElement="Event_Catch_NVL">
+        <dc:Bounds x="1142" y="602" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1120" y="565" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_WH_Receive_NVL_di" bpmnElement="Task_WH_Receive_NVL">
+        <dc:Bounds x="1220" y="580" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Planner_Check_Avail_di" bpmnElement="Task_Planner_Check_Avail">
+        <dc:Bounds x="1220" y="240" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ERP_Reserve_WO_di" bpmnElement="Task_ERP_Reserve_WO">
+        <dc:Bounds x="1390" y="410" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_WH_Pick_NVL_di" bpmnElement="Task_WH_Pick_NVL">
+        <dc:Bounds x="1395" y="580" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Prod_WO1_di" bpmnElement="Task_Prod_WO1">
+        <dc:Bounds x="1395" y="740" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Prod_WO2_di" bpmnElement="Task_Prod_WO2">
+        <dc:Bounds x="1560" y="740" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_QC_WO3_di" bpmnElement="Task_QC_WO3">
+        <dc:Bounds x="1560" y="910" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_QC_Result_di" bpmnElement="GW_QC_Result" isMarkerVisible="true">
+        <dc:Bounds x="1725" y="925" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1712" y="982" width="76" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_QC_Scrap_di" bpmnElement="Task_QC_Scrap">
+        <dc:Bounds x="1830" y="910" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Scrap_Action_di" bpmnElement="GW_Scrap_Action" isMarkerVisible="true">
+        <dc:Bounds x="1995" y="925" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1980" y="982" width="80" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="GW_Merge_Store_di" bpmnElement="GW_Merge_Store" isMarkerVisible="true">
+        <dc:Bounds x="1725" y="595" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_WH_Store_FG_di" bpmnElement="Task_WH_Store_FG">
+        <dc:Bounds x="1830" y="580" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ERP_Close_Cost_di" bpmnElement="Task_ERP_Close_Cost">
+        <dc:Bounds x="2010" y="410" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Planner_Review_di" bpmnElement="Task_Planner_Review">
+        <dc:Bounds x="2190" y="240" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Sales_Notify_di" bpmnElement="Task_Sales_Notify">
+        <dc:Bounds x="2190" y="90" width="120" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Done_di" bpmnElement="EndEvent_Done">
+        <dc:Bounds x="2382" y="112" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2363" y="155" width="74" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_S01_di" bpmnElement="Flow_S01">
+        <di:waypoint x="266" y="130" />
+        <di:waypoint x="310" y="130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S02_di" bpmnElement="Flow_S02">
+        <di:waypoint x="370" y="170" />
+        <di:waypoint x="370" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P01_di" bpmnElement="Flow_P01">
+        <di:waypoint x="266" y="280" />
+        <di:waypoint x="345" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P02_di" bpmnElement="Flow_P02">
+        <di:waypoint x="395" y="280" />
+        <di:waypoint x="440" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P03_di" bpmnElement="Flow_P03">
+        <di:waypoint x="560" y="280" />
+        <di:waypoint x="600" y="280" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P04_di" bpmnElement="Flow_P04">
+        <di:waypoint x="660" y="320" />
+        <di:waypoint x="660" y="410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_E01_di" bpmnElement="Flow_E01">
+        <di:waypoint x="720" y="450" />
+        <di:waypoint x="775" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Stock_No_di" bpmnElement="Flow_Stock_No">
+        <di:waypoint x="825" y="450" />
+        <di:waypoint x="880" y="450" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="822" y="422" width="60" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Stock_Yes_di" bpmnElement="Flow_Stock_Yes">
+        <di:waypoint x="800" y="475" />
+        <di:waypoint x="800" y="515" />
+        <di:waypoint x="1455" y="515" />
+        <di:waypoint x="1455" y="490" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1095" y="497" width="63" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_E02_di" bpmnElement="Flow_E02">
+        <di:waypoint x="1010" y="450" />
+        <di:waypoint x="1052" y="450" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_E03_di" bpmnElement="Flow_E03">
+        <di:waypoint x="1088" y="450" />
+        <di:waypoint x="1115" y="450" />
+        <di:waypoint x="1115" y="620" />
+        <di:waypoint x="1142" y="620" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_W01_di" bpmnElement="Flow_W01">
+        <di:waypoint x="1178" y="620" />
+        <di:waypoint x="1220" y="620" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_W02_di" bpmnElement="Flow_W02">
+        <di:waypoint x="1280" y="580" />
+        <di:waypoint x="1280" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P05_di" bpmnElement="Flow_P05">
+        <di:waypoint x="1340" y="280" />
+        <di:waypoint x="1455" y="280" />
+        <di:waypoint x="1455" y="410" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_E04_di" bpmnElement="Flow_E04">
+        <di:waypoint x="1455" y="490" />
+        <di:waypoint x="1455" y="580" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_W03_di" bpmnElement="Flow_W03">
+        <di:waypoint x="1455" y="660" />
+        <di:waypoint x="1455" y="740" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Pr01_di" bpmnElement="Flow_Pr01">
+        <di:waypoint x="1515" y="780" />
+        <di:waypoint x="1560" y="780" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Pr02_di" bpmnElement="Flow_Pr02">
+        <di:waypoint x="1620" y="820" />
+        <di:waypoint x="1620" y="910" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Q01_di" bpmnElement="Flow_Q01">
+        <di:waypoint x="1680" y="950" />
+        <di:waypoint x="1725" y="950" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_QC_Pass_di" bpmnElement="Flow_QC_Pass">
+        <di:waypoint x="1750" y="925" />
+        <di:waypoint x="1750" y="645" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1756" y="782" width="49" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_QC_Fail_di" bpmnElement="Flow_QC_Fail">
+        <di:waypoint x="1775" y="950" />
+        <di:waypoint x="1830" y="950" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1773" y="918" width="54" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Q02_di" bpmnElement="Flow_Q02">
+        <di:waypoint x="1950" y="950" />
+        <di:waypoint x="1995" y="950" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Partial_Good_di" bpmnElement="Flow_Partial_Good">
+        <di:waypoint x="2020" y="925" />
+        <di:waypoint x="2020" y="680" />
+        <di:waypoint x="1750" y="680" />
+        <di:waypoint x="1750" y="645" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2008" y="746" width="84" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Rework_MO_di" bpmnElement="Flow_Rework_MO">
+        <di:waypoint x="2045" y="950" />
+        <di:waypoint x="2450" y="950" />
+        <di:waypoint x="2450" y="215" />
+        <di:waypoint x="370" y="215" />
+        <di:waypoint x="370" y="255" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2080" y="918" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_W04_di" bpmnElement="Flow_W04">
+        <di:waypoint x="1775" y="620" />
+        <di:waypoint x="1830" y="620" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_W05_di" bpmnElement="Flow_W05">
+        <di:waypoint x="1960" y="620" />
+        <di:waypoint x="2075" y="620" />
+        <di:waypoint x="2075" y="490" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_E05_di" bpmnElement="Flow_E05">
+        <di:waypoint x="2140" y="450" />
+        <di:waypoint x="2250" y="450" />
+        <di:waypoint x="2250" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P06_di" bpmnElement="Flow_P06">
+        <di:waypoint x="2250" y="240" />
+        <di:waypoint x="2250" y="170" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_S03_di" bpmnElement="Flow_S03">
+        <di:waypoint x="2310" y="130" />
+        <di:waypoint x="2382" y="130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_Purchase_di" bpmnElement="Participant_Purchase" isHorizontal="true">
+        <dc:Bounds x="140" y="1080" width="2360" height="160" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_Pur_di" bpmnElement="StartEvent_Pur">
+        <dc:Bounds x="880" y="1142" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="860" y="1185" width="76" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Pur_RFQ_di" bpmnElement="Task_Pur_RFQ">
+        <dc:Bounds x="960" y="1120" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Pur_PO_di" bpmnElement="Task_Pur_PO">
+        <dc:Bounds x="1130" y="1120" width="130" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Pur_di" bpmnElement="EndEvent_Pur">
+        <dc:Bounds x="1312" y="1142" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1290" y="1185" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Pur01_di" bpmnElement="Flow_Pur01">
+        <di:waypoint x="916" y="1160" />
+        <di:waypoint x="960" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Pur02_di" bpmnElement="Flow_Pur02">
+        <di:waypoint x="1090" y="1160" />
+        <di:waypoint x="1130" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Pur03_di" bpmnElement="Flow_Pur03">
+        <di:waypoint x="1260" y="1160" />
+        <di:waypoint x="1312" y="1160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_Req_Purchase_di" bpmnElement="MsgFlow_Req_Purchase">
+        <di:waypoint x="1070" y="468" />
+        <di:waypoint x="1070" y="1060" />
+        <di:waypoint x="898" y="1060" />
+        <di:waypoint x="898" y="1142" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="990" y="1000" width="80" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MsgFlow_Deliver_NVL_di" bpmnElement="MsgFlow_Deliver_NVL">
+        <di:waypoint x="1330" y="1142" />
+        <di:waypoint x="1330" y="1060" />
+        <di:waypoint x="1160" y="1060" />
+        <di:waypoint x="1160" y="638" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1159" y="1006" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

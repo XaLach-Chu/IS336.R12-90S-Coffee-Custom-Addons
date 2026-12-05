@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_roast_profile_user,coffee90s.roast.profile user,model_coffee90s_roast_profile,group_roast_user,1,0,0,0
+access_roast_profile_manager,coffee90s.roast.profile manager,model_coffee90s_roast_profile,group_roast_manager,1,1,1,1
+access_roast_profile_internal,coffee90s.roast.profile internal,model_coffee90s_roast_profile,base.group_user,1,0,0,0
+access_roast_batch_user,coffee90s.roast.batch user,model_coffee90s_roast_batch,group_roast_user,1,1,1,0
+access_roast_batch_manager,coffee90s.roast.batch manager,model_coffee90s_roast_batch,group_roast_manager,1,1,1,1
+access_roast_batch_internal,coffee90s.roast.batch internal,model_coffee90s_roast_batch,base.group_user,1,0,0,0
+access_cupping_test_user,coffee90s.cupping.test user,model_coffee90s_cupping_test,group_roast_user,1,1,1,0
+access_cupping_test_manager,coffee90s.cupping.test manager,model_coffee90s_cupping_test,group_roast_manager,1,1,1,1
+access_cupping_test_internal,coffee90s.cupping.test internal,model_coffee90s_cupping_test,base.group_user,1,0,0,0

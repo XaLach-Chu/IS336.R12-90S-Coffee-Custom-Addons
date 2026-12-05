@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_coffee90s_roast_batch" model="ir.sequence">
+            <field name="name">90S Coffee Roast Batch</field>
+            <field name="code">coffee90s.roast.batch</field>
+            <field name="prefix">ROAST-%(year)s-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="seq_coffee90s_cupping_test" model="ir.sequence">
+            <field name="name">90S Coffee Cupping QC</field>
+            <field name="code">coffee90s.cupping.test</field>
+            <field name="prefix">CUP-%(year)s-</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

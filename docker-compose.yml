@@ -15,6 +15,14 @@ services:
       retries: 10
     restart: unless-stopped
 
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: 90s-coffee-mailpit
+    ports:
+      - "8025:8025"
+      - "1025:1025"
+    restart: unless-stopped
+
   odoo:
     image: odoo:17.0
     container_name: 90s-coffee-odoo
@@ -30,6 +38,7 @@ services:
     volumes:
       - odoo-data:/var/lib/odoo
       - ./custom_addons:/mnt/extra-addons
+      - ./master_data:/mnt/master_data:ro
     restart: unless-stopped
 
 volumes:

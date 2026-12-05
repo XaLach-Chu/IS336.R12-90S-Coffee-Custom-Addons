@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_QT0_TongQuan_Odoo17" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.28.0" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.21.0">
+  <bpmn:collaboration id="Collaboration_QT0_TongQuan_Odoo17">
+    <bpmn:participant id="Pool_Overview" name="Hệ thống Odoo 17 ERP — 90'S Coffee" processRef="Process_Overview" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_Overview" name="Hệ thống Odoo 17 ERP — 90'S Coffee" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_Process_Overview">
+      <bpmn:lane id="L0_Sales" name="Bán hàng &amp; Website">
+        <bpmn:flowNodeRef>O_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_Quote</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_SO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_Inv</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L0_Inv" name="Quản lý Kho">
+        <bpmn:flowNodeRef>O_GW_FG</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_StoreIn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_Reserve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_Deliver</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L0_MRP" name="Sản xuất (MRP)">
+        <bpmn:flowNodeRef>O_MO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_GW_NVL</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_Roast</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_Pack</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="L0_Pur" name="Mua hàng (P2P)">
+        <bpmn:flowNodeRef>O_RFQ</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_PO</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>O_Bill</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:dataObjectReference id="DO0_SO" name="Sales Order" dataObjectRef="DataObject_DO0_SO" />
+    <bpmn:dataObject id="DataObject_DO0_SO" />
+    <bpmn:dataObjectReference id="DO0_QR" name="Tem QR Lô Rang" dataObjectRef="DataObject_DO0_QR" />
+    <bpmn:dataObject id="DataObject_DO0_QR" />
+    <bpmn:dataObjectReference id="DO0_PO" name="Purchase Order" dataObjectRef="DataObject_DO0_PO" />
+    <bpmn:dataObject id="DataObject_DO0_PO" />
+    <bpmn:startEvent id="O_Start" name="Đơn B2B / Website">
+      <bpmn:outgoing>FO_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="O_Quote" name="Lập Báo giá &amp; Áp bảng giá (VIP / Đại lý / OEM)">
+      <bpmn:incoming>FO_1</bpmn:incoming>
+      <bpmn:outgoing>FO_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="O_SO" name="Xác nhận SO + Automation &amp; Webhook">
+      <bpmn:incoming>FO_2</bpmn:incoming>
+      <bpmn:outgoing>FO_3</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Assoc_DO0_SO"><bpmn:targetRef>DO0_SO</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="O_Inv" name="Xuất Hóa đơn &amp; Thu tiền / VietQR">
+      <bpmn:incoming>FO_16</bpmn:incoming>
+      <bpmn:outgoing>FO_17</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="O_End" name="Kết thúc">
+      <bpmn:incoming>FO_17</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="O_GW_FG" name="Đủ TP?">
+      <bpmn:incoming>FO_3</bpmn:incoming>
+      <bpmn:outgoing>FO_4</bpmn:outgoing>
+      <bpmn:outgoing>FO_5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="O_StoreIn" name="Validate Receipt nhập Kho Nhân xanh / Bao bì">
+      <bpmn:incoming>FO_10</bpmn:incoming>
+      <bpmn:outgoing>FO_12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="O_Reserve" name="Giữ hàng tại Kho Thành phẩm">
+      <bpmn:incoming>FO_4</bpmn:incoming>
+      <bpmn:incoming>FO_14</bpmn:incoming>
+      <bpmn:outgoing>FO_15</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="O_Deliver" name="Validate Delivery kèm Mã Lô Rang QR">
+      <bpmn:incoming>FO_15</bpmn:incoming>
+      <bpmn:outgoing>FO_16</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="O_MO" name="Tạo Lệnh SX (MO) &amp; Phân rã BoM (16.7%)">
+      <bpmn:incoming>FO_5</bpmn:incoming>
+      <bpmn:outgoing>FO_6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="O_GW_NVL" name="Đủ NVL?">
+      <bpmn:incoming>FO_6</bpmn:incoming>
+      <bpmn:outgoing>FO_7</bpmn:outgoing>
+      <bpmn:outgoing>FO_8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="O_Roast" name="Chạy Work Orders &amp; QC Cupping SCA + QR">
+      <bpmn:incoming>FO_7</bpmn:incoming>
+      <bpmn:incoming>FO_12</bpmn:incoming>
+      <bpmn:outgoing>FO_13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="O_Pack" name="Produce All &amp; Nhập Kho Thành phẩm">
+      <bpmn:incoming>FO_13</bpmn:incoming>
+      <bpmn:outgoing>FO_14</bpmn:outgoing>
+      <bpmn:dataOutputAssociation id="Assoc_DO0_QR"><bpmn:targetRef>DO0_QR</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="O_RFQ" name="Tạo RFQ / Reordering Rules (Min-Max)">
+      <bpmn:incoming>FO_8</bpmn:incoming>
+      <bpmn:outgoing>FO_9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="O_PO" name="Xác nhận PO &amp; Gửi Email Nông trại / NCC">
+      <bpmn:incoming>FO_9</bpmn:incoming>
+      <bpmn:outgoing>FO_10</bpmn:outgoing>
+      <bpmn:outgoing>FO_11</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="O_Bill" name="Đối chiếu 3 chiều &amp; Thanh toán Vendor Bill">
+      <bpmn:incoming>FO_11</bpmn:incoming>
+      <bpmn:dataOutputAssociation id="Assoc_DO0_PO"><bpmn:targetRef>DO0_PO</bpmn:targetRef></bpmn:dataOutputAssociation>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="FO_1" sourceRef="O_Start" targetRef="O_Quote" />
+    <bpmn:sequenceFlow id="FO_2" sourceRef="O_Quote" targetRef="O_SO" />
+    <bpmn:sequenceFlow id="FO_3" sourceRef="O_SO" targetRef="O_GW_FG" />
+    <bpmn:sequenceFlow id="FO_4" name="Đủ hàng" sourceRef="O_GW_FG" targetRef="O_Reserve" />
+    <bpmn:sequenceFlow id="FO_5" name="Thiếu TP" sourceRef="O_GW_FG" targetRef="O_MO" />
+    <bpmn:sequenceFlow id="FO_6" sourceRef="O_MO" targetRef="O_GW_NVL" />
+    <bpmn:sequenceFlow id="FO_7" name="Đủ NVL" sourceRef="O_GW_NVL" targetRef="O_Roast" />
+    <bpmn:sequenceFlow id="FO_8" name="Thiếu NVL" sourceRef="O_GW_NVL" targetRef="O_RFQ" />
+    <bpmn:sequenceFlow id="FO_9" sourceRef="O_RFQ" targetRef="O_PO" />
+    <bpmn:sequenceFlow id="FO_10" sourceRef="O_PO" targetRef="O_StoreIn" />
+    <bpmn:sequenceFlow id="FO_11" sourceRef="O_PO" targetRef="O_Bill" />
+    <bpmn:sequenceFlow id="FO_12" sourceRef="O_StoreIn" targetRef="O_Roast" />
+    <bpmn:sequenceFlow id="FO_13" sourceRef="O_Roast" targetRef="O_Pack" />
+    <bpmn:sequenceFlow id="FO_14" sourceRef="O_Pack" targetRef="O_Reserve" />
+    <bpmn:sequenceFlow id="FO_15" sourceRef="O_Reserve" targetRef="O_Deliver" />
+    <bpmn:sequenceFlow id="FO_16" sourceRef="O_Deliver" targetRef="O_Inv" />
+    <bpmn:sequenceFlow id="FO_17" sourceRef="O_Inv" targetRef="O_End" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_QT0_TongQuan_Odoo17">
+    <bpmndi:BPMNPlane id="BPMNPlane_QT0_TongQuan_Odoo17" bpmnElement="Collaboration_QT0_TongQuan_Odoo17">
+      <bpmndi:BPMNShape id="Pool_Overview_di" bpmnElement="Pool_Overview" isHorizontal="true">
+        <dc:Bounds x="20" y="20" width="1540" height="660" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L0_Sales_di" bpmnElement="L0_Sales" isHorizontal="true">
+        <dc:Bounds x="50" y="20" width="1510" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L0_Inv_di" bpmnElement="L0_Inv" isHorizontal="true">
+        <dc:Bounds x="50" y="185" width="1510" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L0_MRP_di" bpmnElement="L0_MRP" isHorizontal="true">
+        <dc:Bounds x="50" y="350" width="1510" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="L0_Pur_di" bpmnElement="L0_Pur" isHorizontal="true">
+        <dc:Bounds x="50" y="515" width="1510" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DO0_SO_di" bpmnElement="DO0_SO">
+        <dc:Bounds x="575" y="76" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DO0_QR_di" bpmnElement="DO0_QR">
+        <dc:Bounds x="1110" y="404" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DO0_PO_di" bpmnElement="DO0_PO">
+        <dc:Bounds x="1130" y="570" width="36" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Start_di" bpmnElement="O_Start">
+        <dc:Bounds x="115" y="84" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Quote_di" bpmnElement="O_Quote">
+        <dc:Bounds x="210" y="64" width="130" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_SO_di" bpmnElement="O_SO">
+        <dc:Bounds x="400" y="64" width="130" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Inv_di" bpmnElement="O_Inv">
+        <dc:Bounds x="1220" y="64" width="130" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_End_di" bpmnElement="O_End">
+        <dc:Bounds x="1435" y="84" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_GW_FG_di" bpmnElement="O_GW_FG" isMarkerVisible="true">
+        <dc:Bounds x="440" y="240" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_StoreIn_di" bpmnElement="O_StoreIn">
+        <dc:Bounds x="605" y="227" width="135" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Reserve_di" bpmnElement="O_Reserve">
+        <dc:Bounds x="945" y="227" width="120" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Deliver_di" bpmnElement="O_Deliver">
+        <dc:Bounds x="1115" y="227" width="130" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_MO_di" bpmnElement="O_MO">
+        <dc:Bounds x="265" y="392" width="135" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_GW_NVL_di" bpmnElement="O_GW_NVL" isMarkerVisible="true">
+        <dc:Bounds x="475" y="405" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Roast_di" bpmnElement="O_Roast">
+        <dc:Bounds x="760" y="392" width="135" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Pack_di" bpmnElement="O_Pack">
+        <dc:Bounds x="945" y="392" width="125" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_RFQ_di" bpmnElement="O_RFQ">
+        <dc:Bounds x="435" y="558" width="130" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_PO_di" bpmnElement="O_PO">
+        <dc:Bounds x="680" y="558" width="135" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="O_Bill_di" bpmnElement="O_Bill">
+        <dc:Bounds x="945" y="558" width="135" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="FO_1_di" bpmnElement="FO_1">
+        <di:waypoint x="151" y="102" />
+        <di:waypoint x="210" y="102" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_2_di" bpmnElement="FO_2">
+        <di:waypoint x="340" y="102" />
+        <di:waypoint x="400" y="102" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_3_di" bpmnElement="FO_3">
+        <di:waypoint x="465" y="140" />
+        <di:waypoint x="465" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_4_di" bpmnElement="FO_4">
+        <di:waypoint x="490" y="265" />
+        <di:waypoint x="565" y="265" />
+        <di:waypoint x="565" y="204" />
+        <di:waypoint x="1005" y="204" />
+        <di:waypoint x="1005" y="227" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_5_di" bpmnElement="FO_5">
+        <di:waypoint x="440" y="265" />
+        <di:waypoint x="332" y="265" />
+        <di:waypoint x="332" y="392" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_6_di" bpmnElement="FO_6">
+        <di:waypoint x="400" y="430" />
+        <di:waypoint x="475" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_7_di" bpmnElement="FO_7">
+        <di:waypoint x="525" y="430" />
+        <di:waypoint x="760" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_8_di" bpmnElement="FO_8">
+        <di:waypoint x="500" y="455" />
+        <di:waypoint x="500" y="558" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_9_di" bpmnElement="FO_9">
+        <di:waypoint x="565" y="596" />
+        <di:waypoint x="680" y="596" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_10_di" bpmnElement="FO_10">
+        <di:waypoint x="747" y="558" />
+        <di:waypoint x="747" y="500" />
+        <di:waypoint x="672" y="500" />
+        <di:waypoint x="672" y="303" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_11_di" bpmnElement="FO_11">
+        <di:waypoint x="815" y="596" />
+        <di:waypoint x="945" y="596" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_12_di" bpmnElement="FO_12">
+        <di:waypoint x="740" y="265" />
+        <di:waypoint x="827" y="265" />
+        <di:waypoint x="827" y="392" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_13_di" bpmnElement="FO_13">
+        <di:waypoint x="895" y="430" />
+        <di:waypoint x="945" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_14_di" bpmnElement="FO_14">
+        <di:waypoint x="1005" y="392" />
+        <di:waypoint x="1005" y="303" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_15_di" bpmnElement="FO_15">
+        <di:waypoint x="1065" y="265" />
+        <di:waypoint x="1115" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_16_di" bpmnElement="FO_16">
+        <di:waypoint x="1245" y="265" />
+        <di:waypoint x="1285" y="265" />
+        <di:waypoint x="1285" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="FO_17_di" bpmnElement="FO_17">
+        <di:waypoint x="1350" y="102" />
+        <di:waypoint x="1435" y="102" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_DO0_SO_di" bpmnElement="Assoc_DO0_SO">
+        <di:waypoint x="465" y="64" />
+        <di:waypoint x="593" y="126" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_DO0_QR_di" bpmnElement="Assoc_DO0_QR">
+        <di:waypoint x="1007" y="392" />
+        <di:waypoint x="1128" y="454" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Assoc_DO0_PO_di" bpmnElement="Assoc_DO0_PO">
+        <di:waypoint x="1012" y="558" />
+        <di:waypoint x="1148" y="620" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

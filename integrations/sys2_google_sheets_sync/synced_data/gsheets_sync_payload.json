@@ -1,0 +1,393 @@
+{
+  "synced_at": "2026-12-05 16:49:40",
+  "kpi": [
+    [
+      "Thời điểm đồng bộ gần nhất",
+      "2026-12-05 16:49:40",
+      "Odoo 17 REST API Gateway"
+    ],
+    [
+      "Tổng số đơn bán hàng (SO)",
+      26,
+      "Đơn đã xác nhận"
+    ],
+    [
+      "Tổng doanh thu chưa thuế (VNĐ)",
+      1005154750,
+      "VNĐ"
+    ],
+    [
+      "Tổng doanh thu gồm thuế (VNĐ)",
+      1105670225,
+      "VNĐ"
+    ],
+    [
+      "Tổng số đơn mua hàng (PO)",
+      11,
+      "Đơn đã xác nhận"
+    ],
+    [
+      "Tổng chi phí thu mua chưa thuế (VNĐ)",
+      508700000,
+      "VNĐ"
+    ],
+    [
+      "Tổng Lệnh sản xuất (Hoàn tất / Đang chạy)",
+      "12 / 2",
+      "MO"
+    ],
+    [
+      "Mẻ rang đạt chuẩn QC / Tổng mẻ",
+      "12 / 13",
+      "Roast Batches"
+    ],
+    [
+      "Tỷ lệ hao hụt nhiệt trung bình (%)",
+      16.76,
+      "%"
+    ],
+    [
+      "Điểm QC Cupping SCA trung bình",
+      83.4,
+      "/100 điểm"
+    ],
+    [
+      "Công nợ khách hàng chưa thu (VNĐ)",
+      96130000,
+      "3 hóa đơn"
+    ]
+  ],
+  "monthly_revenue": [
+    [
+      "2026-07",
+      127797000
+    ],
+    [
+      "2026-08",
+      219885000
+    ],
+    [
+      "2026-09",
+      289003000
+    ],
+    [
+      "2026-10",
+      115197000
+    ],
+    [
+      "2026-11",
+      209330000
+    ],
+    [
+      "2026-12",
+      43942750
+    ]
+  ],
+  "inventory": [
+    [
+      "BB-TEM-90S",
+      "Tem nhãn 90S Coffee",
+      "90S/Stock/Kho Bao bì",
+      "Units",
+      5200.0,
+      4920.0
+    ],
+    [
+      "BB-THUNG-12",
+      "Thùng carton đóng gói",
+      "90S/Stock/Kho Bao bì",
+      "Units",
+      500.0,
+      500.0
+    ],
+    [
+      "BB-TUI-1KG",
+      "Túi cà phê 1kg",
+      "90S/Stock/Kho Bao bì",
+      "Units",
+      1400.0,
+      1400.0
+    ],
+    [
+      "BB-TUI-250",
+      "Túi cà phê 250g",
+      "90S/Stock/Kho Bao bì",
+      "Units",
+      3000.0,
+      2720.0
+    ],
+    [
+      "QT-LY-90S",
+      "Ly thủy tinh 90S (quà tặng)",
+      "90S/Stock/Kho Bao bì",
+      "Units",
+      1099.0,
+      1097.0
+    ],
+    [
+      "NX-ARA-S16",
+      "Nhân xanh Arabica S16",
+      "90S/Stock/Kho Nhân xanh",
+      "kg",
+      628.0,
+      586.0
+    ],
+    [
+      "NX-CULI",
+      "Nhân xanh Culi Robusta",
+      "90S/Stock/Kho Nhân xanh",
+      "kg",
+      366.0,
+      366.0
+    ],
+    [
+      "NX-MOKA-S18",
+      "Nhân xanh Moka S18 Cầu Đất",
+      "90S/Stock/Kho Nhân xanh",
+      "kg",
+      222.0,
+      196.8
+    ],
+    [
+      "NX-ROB-HONEY",
+      "Nhân xanh Robusta Honey",
+      "90S/Stock/Kho Nhân xanh",
+      "kg",
+      456.0,
+      439.2
+    ],
+    [
+      "NX-ROB-S18",
+      "Nhân xanh Robusta S18",
+      "90S/Stock/Kho Nhân xanh",
+      "kg",
+      2248.0,
+      2224.0
+    ],
+    [
+      "CF-ARA-1K",
+      "Cà phê Arabica 1kg",
+      "90S/Stock/Kho Thành phẩm",
+      "Units",
+      40.0,
+      -60.0
+    ],
+    [
+      "CF-ARA-250",
+      "Cà phê Arabica 250g",
+      "90S/Stock/Kho Thành phẩm",
+      "Units",
+      50.0,
+      -550.0
+    ],
+    [
+      "CF-BQ3-1K",
+      "Cà phê Bí Quyết 3 1kg",
+      "90S/Stock/Kho Thành phẩm",
+      "Units",
+      40.0,
+      -90.0
+    ],
+    [
+      "CF-BQ3-250",
+      "Cà phê Bí Quyết 3 250g",
+      "90S/Stock/Kho Thành phẩm",
+      "Units",
+      116.0,
+      -484.0
+    ],
+    [
+      "CF-DM2-1K",
+      "Cà phê Đam Mê 2 1kg",
+      "90S/Stock/Kho Thành phẩm",
+      "Units",
+      180.0,
+      30.0
+    ],
+    [
+      "CF-DM2-250",
+      "Cà phê Đam Mê 2 250g",
+      "90S/Stock/Kho Thành phẩm",
+      "Units",
+      130.0,
+      -670.0
+    ],
+    [
+      "CF-DV-1K",
+      "Cà phê Đỉnh Vị 1kg",
+      "90S/Stock/Kho Thành phẩm",
+      "Units",
+      120.0,
+      -80.0
+    ],
+    [
+      "CF-DV-250",
+      "Cà phê Đỉnh Vị 250g",
+      "90S/Stock/Kho Thành phẩm",
+      "Units",
+      137.0,
+      -263.0
+    ],
+    [
+      "CF-ROB-1K",
+      "Cà phê Robusta 1kg",
+      "90S/Stock/Kho Thành phẩm",
+      "Units",
+      170.0,
+      120.0
+    ],
+    [
+      "CF-ROB-250",
+      "Cà phê Robusta 250g",
+      "90S/Stock/Kho Thành phẩm",
+      "Units",
+      1220.0,
+      820.0
+    ]
+  ],
+  "roast_batches": [
+    [
+      "ROAST-2026-0013",
+      "Cà phê Đỉnh Vị 1kg",
+      "blend_taynguyen",
+      120.0,
+      100.2,
+      16.5,
+      0.0,
+      "pending",
+      "qc_pending"
+    ],
+    [
+      "ROAST-2026-0012",
+      "Cà phê Đỉnh Vị 1kg",
+      "caudat",
+      120.0,
+      100.56,
+      16.2,
+      86.5,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0011",
+      "Cà phê Đam Mê 2 1kg",
+      "blend_taynguyen",
+      180.0,
+      149.4,
+      17.0,
+      82.5,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0010",
+      "Cà phê Robusta 250g",
+      "pleiku",
+      240.0,
+      200.16,
+      16.6,
+      80.25,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0009",
+      "Cà phê Bí Quyết 3 250g",
+      "blend_taynguyen",
+      180.0,
+      150.84,
+      16.2,
+      82.5,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0008",
+      "Cà phê Arabica 1kg",
+      "caudat",
+      120.0,
+      99.6,
+      17.0,
+      85.25,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0007",
+      "Cà phê Đỉnh Vị 250g",
+      "caudat",
+      120.0,
+      97.44,
+      18.8,
+      86.5,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0006",
+      "Cà phê Robusta 1kg",
+      "pleiku",
+      240.0,
+      201.12,
+      16.2,
+      80.25,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0005",
+      "Cà phê Bí Quyết 3 1kg",
+      "blend_taynguyen",
+      180.0,
+      149.4,
+      17.0,
+      82.5,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0004",
+      "Cà phê Đam Mê 2 250g",
+      "blend_taynguyen",
+      240.0,
+      200.16,
+      16.6,
+      82.5,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0003",
+      "Cà phê Arabica 250g",
+      "caudat",
+      180.0,
+      150.84,
+      16.2,
+      85.25,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0002",
+      "Cà phê Đỉnh Vị 1kg",
+      "caudat",
+      120.0,
+      99.6,
+      17.0,
+      86.5,
+      "specialty",
+      "approved"
+    ],
+    [
+      "ROAST-2026-0001",
+      "Cà phê Robusta 250g",
+      "pleiku",
+      240.0,
+      200.16,
+      16.6,
+      80.25,
+      "specialty",
+      "approved"
+    ]
+  ]
+}

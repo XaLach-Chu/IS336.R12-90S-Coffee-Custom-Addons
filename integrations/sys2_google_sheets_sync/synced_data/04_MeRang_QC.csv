@@ -1,0 +1,14 @@
+﻿Mã lô,Thành phẩm,Vùng nguyên liệu,Nhân xanh (kg),Sau rang (kg),Hao hụt (%),Điểm SCA,Hạng QC,Trạng thái
+ROAST-2026-0013,Cà phê Đỉnh Vị 1kg,blend_taynguyen,120.0,100.2,16.5,0.0,pending,qc_pending
+ROAST-2026-0012,Cà phê Đỉnh Vị 1kg,caudat,120.0,100.56,16.2,86.5,specialty,approved
+ROAST-2026-0011,Cà phê Đam Mê 2 1kg,blend_taynguyen,180.0,149.4,17.0,82.5,specialty,approved
+ROAST-2026-0010,Cà phê Robusta 250g,pleiku,240.0,200.16,16.6,80.25,specialty,approved
+ROAST-2026-0009,Cà phê Bí Quyết 3 250g,blend_taynguyen,180.0,150.84,16.2,82.5,specialty,approved
+ROAST-2026-0008,Cà phê Arabica 1kg,caudat,120.0,99.6,17.0,85.25,specialty,approved
+ROAST-2026-0007,Cà phê Đỉnh Vị 250g,caudat,120.0,97.44,18.8,86.5,specialty,approved
+ROAST-2026-0006,Cà phê Robusta 1kg,pleiku,240.0,201.12,16.2,80.25,specialty,approved
+ROAST-2026-0005,Cà phê Bí Quyết 3 1kg,blend_taynguyen,180.0,149.4,17.0,82.5,specialty,approved
+ROAST-2026-0004,Cà phê Đam Mê 2 250g,blend_taynguyen,240.0,200.16,16.6,82.5,specialty,approved
+ROAST-2026-0003,Cà phê Arabica 250g,caudat,180.0,150.84,16.2,85.25,specialty,approved
+ROAST-2026-0002,Cà phê Đỉnh Vị 1kg,caudat,120.0,99.6,17.0,86.5,specialty,approved
+ROAST-2026-0001,Cà phê Robusta 250g,pleiku,240.0,200.16,16.6,80.25,specialty,approved
