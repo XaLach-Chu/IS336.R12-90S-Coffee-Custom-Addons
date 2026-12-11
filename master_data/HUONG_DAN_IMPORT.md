@@ -4,7 +4,6 @@ Tài liệu dành cho các thành viên trong nhóm. Dữ liệu dưới đây *
 `edu-uit-erp-90s-coffee` (Odoo 20.0+e, bản cloud gói Education). Các file CSV trong thư mục này là
 nguồn dữ liệu đã dùng, để đối chiếu, cập nhật hoặc nạp lại vào một database mới.
 
-> Thư mục này thay cho `README-Setup-Guide.md` (hướng dẫn cũ viết cho Odoo 17 + Docker, không còn dùng).
 > Odoo Online không cài được module Python tự viết, nên thư mục `custom_addons/` và Docker không dùng cho đồ án.
 
 ---
