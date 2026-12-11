@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_coffee90s_api_token_tree" model="ir.ui.view">
+        <field name="name">coffee90s.api.token.tree</field>
+        <field name="model">coffee90s.api.token</field>
+        <field name="arch" type="xml">
+            <tree string="Danh sách API Token"
+                  decoration-success="state == 'active'"
+                  decoration-warning="state == 'expired'"
+                  decoration-danger="state == 'revoked'"
+                  decoration-muted="state == 'draft'">
+                <field name="name"/>
+                <field name="token_type" widget="badge"/>
+                <field name="token_prefix"/>
+                <field name="user_id"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'active'"
+                       decoration-warning="state == 'expired'"
+                       decoration-danger="state == 'revoked'"
+                       decoration-info="state == 'draft'"/>
+                <field name="expires_at"/>
+                <field name="usage_count"/>
+                <field name="last_used_at"/>
+                <field name="scopes_summary" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_coffee90s_api_token_form" model="ir.ui.view">
+        <field name="name">coffee90s.api.token.form</field>
+        <field name="model">coffee90s.api.token</field>
+        <field name="arch" type="xml">
+            <form string="Quản lý API Token &amp; Phân quyền">
+                <header>
+                    <button name="action_generate_token"
+                            string="Phát hành Token"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_generate_token"
+                            string="Xoay vòng Token (Rotate)"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state == 'draft'"
+                            confirm="Thao tác này sẽ sinh chuỗi Token mới và vô hiệu hóa chuỗi Token cũ ngay lập tức. Tiếp tục?"/>
+                    <button name="action_open_extend_wizard"
+                            string="Gia hạn (Renew)"
+                            type="object"
+                            class="btn-info"
+                            invisible="state not in ('active', 'expired')"/>
+                    <button name="action_revoke"
+                            string="Thu hồi (Revoke)"
+                            type="object"
+                            class="btn-danger"
+                            invisible="state not in ('active', 'expired')"
+                            confirm="Bạn chắc chắn muốn THU HỒI Token này? Mọi hệ thống dùng Token này sẽ nhận lỗi HTTP 401 ngay lập tức."/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,expired,revoked"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_logs"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-history">
+                            <field name="log_count" widget="statinfo" string="Access Logs"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="VD: AI Executive Assistant / Google Sheets Sync / VietQR Gateway"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Cấu hình Token">
+                            <field name="token_type" readonly="state != 'draft'"/>
+                            <field name="user_id"/>
+                            <field name="token_prefix"/>
+                            <field name="expires_at"/>
+                            <field name="issued_at"/>
+                        </group>
+                        <group string="Bảo mật &amp; Thống kê">
+                            <field name="rate_limit_per_min"/>
+                            <field name="allowed_ips" placeholder="Để trống = cho phép mọi IP"/>
+                            <field name="usage_count"/>
+                            <field name="last_used_at"/>
+                            <field name="revoked_at" invisible="not revoked_at"/>
+                            <field name="revoke_reason" invisible="state != 'revoked'"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Phân quyền RBAC / 14 Scopes">
+                            <div class="alert alert-info" role="alert">
+                                Tick chọn các phạm vi (Scope) mà Token này được phép truy cập.
+                                Nếu gọi endpoint ngoài quyền đã cấp, API Gateway sẽ tự động chặn và trả về <strong>HTTP 403 Forbidden</strong>.
+                            </div>
+                            <group>
+                                <group string="Sản phẩm, Kho &amp; Đối tác">
+                                    <field name="scope_product_read"/>
+                                    <field name="scope_product_write"/>
+                                    <field name="scope_inventory_read"/>
+                                    <field name="scope_inventory_write"/>
+                                    <field name="scope_partner_read"/>
+                                    <field name="scope_partner_write"/>
+                                </group>
+                                <group string="Bán hàng, Mua hàng, Sản xuất &amp; Xưởng Rang">
+                                    <field name="scope_sale_read"/>
+                                    <field name="scope_sale_write"/>
+                                    <field name="scope_purchase_read"/>
+                                    <field name="scope_purchase_write"/>
+                                    <field name="scope_mrp_read"/>
+                                    <field name="scope_mrp_write"/>
+                                    <field name="scope_roast_read"/>
+                                    <field name="scope_roast_write"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Thông tin Kỹ thuật &amp; Ghi chú">
+                            <group>
+                                <field name="token_hash" groups="coffee90s_api_gateway.group_api_gateway_admin"/>
+                                <field name="jwt_jti" invisible="token_type != 'jwt'"/>
+                                <field name="notes"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_coffee90s_api_token_search" model="ir.ui.view">
+        <field name="name">coffee90s.api.token.search</field>
+        <field name="model">coffee90s.api.token</field>
+        <field name="arch" type="xml">
+            <search string="Tìm kiếm API Token">
+                <field name="name"/>
+                <field name="token_prefix"/>
+                <field name="user_id"/>
+                <filter string="Đang hoạt động" name="filter_active" domain="[('state', '=', 'active')]"/>
+                <filter string="Hết hạn" name="filter_expired" domain="[('state', '=', 'expired')]"/>
+                <filter string="Đã thu hồi" name="filter_revoked" domain="[('state', '=', 'revoked')]"/>
+                <separator/>
+                <filter string="Loại API Key" name="filter_apikey" domain="[('token_type', '=', 'api_key')]"/>
+                <filter string="Loại JWT" name="filter_jwt" domain="[('token_type', '=', 'jwt')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_coffee90s_api_token" model="ir.actions.act_window">
+        <field name="name">API Tokens &amp; Phân quyền RBAC</field>
+        <field name="res_model">coffee90s.api.token</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tạo API Token đầu tiên cho hệ thống tích hợp bên ngoài!
+            </p>
+            <p>
+                Hỗ trợ API Key (90s_live_...) và JWT (HS256), lưu băm SHA-256, cấp quyền theo 14 Scope độc lập,
+                gia hạn, thu hồi tức thì và ghi nhận toàn bộ Access Logs.
+            </p>
+        </field>
+    </record>
+</odoo>

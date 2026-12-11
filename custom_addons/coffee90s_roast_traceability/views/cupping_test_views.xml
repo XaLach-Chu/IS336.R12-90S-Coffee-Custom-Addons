@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_coffee90s_cupping_test_tree" model="ir.ui.view">
+        <field name="name">coffee90s.cupping.test.tree</field>
+        <field name="model">coffee90s.cupping.test</field>
+        <field name="arch" type="xml">
+            <tree string="Phiếu Đánh giá QC Cupping (SCA)"
+                  decoration-success="grade == 'specialty'"
+                  decoration-info="grade == 'premium'"
+                  decoration-warning="grade == 'commercial'"
+                  decoration-danger="grade == 'rejected'">
+                <field name="name"/>
+                <field name="batch_id"/>
+                <field name="product_id"/>
+                <field name="test_date"/>
+                <field name="tester_id"/>
+                <field name="moisture_pct"/>
+                <field name="defect_count"/>
+                <field name="total_score" decoration-bf="1"/>
+                <field name="grade" widget="badge"
+                       decoration-success="grade == 'specialty'"
+                       decoration-info="grade == 'premium'"
+                       decoration-warning="grade == 'commercial'"
+                       decoration-danger="grade == 'rejected'"/>
+                <field name="passed" widget="boolean_toggle" readonly="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_coffee90s_cupping_test_form" model="ir.ui.view">
+        <field name="name">coffee90s.cupping.test.form</field>
+        <field name="model">coffee90s.cupping.test</field>
+        <field name="arch" type="xml">
+            <form string="Phiếu QC Cupping chuẩn SCA">
+                <header>
+                    <button name="action_apply_result_to_batch"
+                            string="Áp dụng kết quả QC cho Mẻ Rang"
+                            type="object"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Thông tin mẫu thử">
+                            <field name="batch_id"/>
+                            <field name="product_id"/>
+                            <field name="test_date"/>
+                            <field name="tester_id"/>
+                        </group>
+                        <group string="Kết quả tổng hợp SCA">
+                            <field name="moisture_pct"/>
+                            <field name="defect_count"/>
+                            <field name="total_score" class="fw-bold fs-4"/>
+                            <field name="grade" widget="badge"/>
+                            <field name="passed" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Bảng chấm điểm 10 tiêu chí cảm quan SCA (thang 0 – 10)">
+                        <group>
+                            <field name="score_fragrance"/>
+                            <field name="score_flavor"/>
+                            <field name="score_aftertaste"/>
+                            <field name="score_acidity"/>
+                            <field name="score_body"/>
+                        </group>
+                        <group>
+                            <field name="score_balance"/>
+                            <field name="score_sweetness"/>
+                            <field name="score_uniformity"/>
+                            <field name="score_clean_cup"/>
+                            <field name="score_overall"/>
+                        </group>
+                    </group>
+                    <group string="Nhận xét chuyên viên QC">
+                        <field name="tasting_notes" nolabel="1" placeholder="Mô tả chi tiết hương vị, cân bằng acid/body và đề xuất điều chỉnh nhiệt rang..."/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_coffee90s_cupping_test" model="ir.actions.act_window">
+        <field name="name">Phiếu QC Cupping (SCA)</field>
+        <field name="res_model">coffee90s.cupping.test</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

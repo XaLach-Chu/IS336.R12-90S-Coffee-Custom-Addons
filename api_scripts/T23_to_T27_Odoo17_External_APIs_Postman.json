@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "90S Coffee ERP — External APIs (T23 Nhóm + T24 Sales + T25 Purchase + T26 Inventory + T27 MRP)",
+    "description": "Bộ sưu tập Postman chuẩn JSON-RPC 2.0 cho Odoo 17.0 dùng chung cho T23 (Khám phá API Nhóm) và 4 API cá nhân không trùng lặp của 4 thành viên Nhóm 01.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "odoo_url", "value": "http://localhost:8069"},
+    {"key": "db", "value": "90s_coffee"},
+    {"key": "uid", "value": "2"},
+    {"key": "rpc_api_key", "value": "PASTE_USER_RPC_API_KEY_HERE"}
+  ],
+  "item": [
+    {
+      "name": "T23 (Nhóm) - Authenticate & Discover Models",
+      "item": [
+        {
+          "name": "1. Authenticate JSON-RPC (common.authenticate)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"common\",\n    \"method\": \"authenticate\",\n    \"args\": [\"{{db}}\", \"lephongnha269@gmail.com\", \"{{rpc_api_key}}\", {}]\n  },\n  \"id\": 1\n}"},
+            "url": "{{odoo_url}}/jsonrpc"
+          }
+        },
+        {
+          "name": "2. Discover Models (ir.model search_read)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\"{{db}}\", {{uid}}, \"{{rpc_api_key}}\", \"ir.model\", \"search_read\", [[[\"model\", \"in\", [\"sale.order\", \"purchase.order\", \"stock.quant\", \"mrp.production\", \"coffee90s.roast.batch\"]]]], {\"fields\": [\"model\", \"name\"]}]\n  },\n  \"id\": 2\n}"},
+            "url": "{{odoo_url}}/jsonrpc"
+          }
+        }
+      ]
+    },
+    {
+      "name": "T24 (Lê Phong Nhã - 24521222) - Sales API (sale.order)",
+      "item": [
+        {
+          "name": "Read Sales Orders (sale.order)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\"{{db}}\", {{uid}}, \"{{rpc_api_key}}\", \"sale.order\", \"search_read\", [[[\"state\", \"=\", \"sale\"]]], {\"fields\": [\"name\", \"partner_id\", \"date_order\", \"amount_total\", \"state\"], \"limit\": 10}]\n  },\n  \"id\": 24\n}"},
+            "url": "{{odoo_url}}/jsonrpc"
+          }
+        }
+      ]
+    },
+    {
+      "name": "T25 (Châu Gia An - 24520037) - Purchase API (purchase.order)",
+      "item": [
+        {
+          "name": "Read Purchase Orders (purchase.order)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\"{{db}}\", {{uid}}, \"{{rpc_api_key}}\", \"purchase.order\", \"search_read\", [[]], {\"fields\": [\"name\", \"partner_id\", \"date_order\", \"amount_total\", \"state\"], \"limit\": 10}]\n  },\n  \"id\": 25\n}"},
+            "url": "{{odoo_url}}/jsonrpc"
+          }
+        }
+      ]
+    },
+    {
+      "name": "T26 (Nguyễn Phước An - 24520064) - Inventory API (stock.quant)",
+      "item": [
+        {
+          "name": "Read Stock by Location (stock.quant)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\"{{db}}\", {{uid}}, \"{{rpc_api_key}}\", \"stock.quant\", \"search_read\", [[[\"location_id.usage\", \"=\", \"internal\"], [\"quantity\", \">\", 0]]], {\"fields\": [\"product_id\", \"location_id\", \"quantity\", \"available_quantity\"], \"limit\": 20}]\n  },\n  \"id\": 26\n}"},
+            "url": "{{odoo_url}}/jsonrpc"
+          }
+        }
+      ]
+    },
+    {
+      "name": "T27 (Nguyễn Thụy Vân Trang - 24521818) - MRP API (mrp.production)",
+      "item": [
+        {
+          "name": "Read Manufacturing Orders (mrp.production)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"call\",\n  \"params\": {\n    \"service\": \"object\",\n    \"method\": \"execute_kw\",\n    \"args\": [\"{{db}}\", {{uid}}, \"{{rpc_api_key}}\", \"mrp.production\", \"search_read\", [[]], {\"fields\": [\"name\", \"origin\", \"product_id\", \"product_qty\", \"state\"], \"limit\": 15}]\n  },\n  \"id\": 27\n}"},
+            "url": "{{odoo_url}}/jsonrpc"
+          }
+        }
+      ]
+    }
+  ]
+}
