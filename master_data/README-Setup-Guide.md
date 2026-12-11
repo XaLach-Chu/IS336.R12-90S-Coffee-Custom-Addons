@@ -1,3 +1,5 @@
+> **TÀI LIỆU CŨ (Odoo 17 + Docker), không còn dùng.** Xem [HUONG_DAN_IMPORT.md](HUONG_DAN_IMPORT.md) cho hướng dẫn hiện tại (Odoo 20 cloud).
+
 # 90S COFFEE – Odoo 17 Setup & Master Data Import Guide
 
 Tài liệu hướng dẫn cài đặt môi trường Odoo 17 Community bằng Docker Compose, khởi tạo database, cấu hình các phân hệ và import dữ liệu mẫu cho dự án **90S COFFEE**.
