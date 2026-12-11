@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_coffee90s_api_root"
+              name="90S API Gateway"
+              sequence="95"
+              groups="coffee90s_api_gateway.group_api_gateway_user"/>
+
+    <menuitem id="menu_coffee90s_api_tokens"
+              name="API Tokens &amp; Phân quyền"
+              parent="menu_coffee90s_api_root"
+              action="action_coffee90s_api_token"
+              sequence="10"
+              groups="coffee90s_api_gateway.group_api_gateway_user"/>
+
+    <menuitem id="menu_coffee90s_api_logs"
+              name="Nhật ký truy cập (Access Logs)"
+              parent="menu_coffee90s_api_root"
+              action="action_coffee90s_api_log"
+              sequence="20"
+              groups="coffee90s_api_gateway.group_api_gateway_user"/>
+</odoo>

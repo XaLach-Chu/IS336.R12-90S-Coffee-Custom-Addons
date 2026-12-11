@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <record id="module_category_coffee90s_api_gateway" model="ir.module.category">
+            <field name="name">90S API Gateway</field>
+            <field name="description">Phân quyền quản lý API Token, RBAC Scopes và Nhật ký truy cập API 90S Coffee</field>
+            <field name="sequence">56</field>
+        </record>
+
+        <record id="group_api_gateway_user" model="res.groups">
+            <field name="name">API Viewer</field>
+            <field name="category_id" ref="module_category_coffee90s_api_gateway"/>
+            <field name="comment">Xem danh sách API Token (không xem mã hash) và Nhật ký truy cập.</field>
+        </record>
+
+        <record id="group_api_gateway_admin" model="res.groups">
+            <field name="name">API Administrator</field>
+            <field name="category_id" ref="module_category_coffee90s_api_gateway"/>
+            <field name="implied_ids" eval="[(4, ref('group_api_gateway_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Toàn quyền tạo, cấp phát, phân quyền Scope, gia hạn và thu hồi API Token.</field>
+        </record>
+    </data>
+</odoo>

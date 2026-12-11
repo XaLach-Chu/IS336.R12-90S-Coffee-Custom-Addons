@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_coffee90s_api_token_wizard_form" model="ir.ui.view">
+        <field name="name">coffee90s.api.token.wizard.form</field>
+        <field name="model">coffee90s.api.token.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Quản lý Token">
+                <field name="mode" invisible="1"/>
+                <field name="token_id" invisible="1"/>
+
+                <div invisible="mode != 'reveal'">
+                    <div class="alert alert-warning" role="alert">
+                        <strong>LƯU Ý BẢO MẬT:</strong> Chuỗi Token dưới đây chỉ hiển thị <strong>duy nhất 1 lần</strong>.
+                        Hệ thống chỉ lưu trữ mã băm <code>SHA-256</code> trong cơ sở dữ liệu.
+                        Hãy sao chép và lưu giữ an toàn ngay bây giờ!
+                    </div>
+                    <group>
+                        <field name="plain_token" widget="CopyClipboardChar" readonly="1"/>
+                    </group>
+                </div>
+
+                <div invisible="mode != 'extend'">
+                    <div class="alert alert-info" role="alert">
+                        Chọn số ngày gia hạn thêm cho Token. Nếu là loại <strong>JWT (HS256)</strong>,
+                        hệ thống sẽ ký lại chuỗi JWT mới với thời hạn <code>exp</code> cập nhật.
+                    </div>
+                    <group>
+                        <field name="extend_days"/>
+                    </group>
+                </div>
+
+                <footer>
+                    <button name="action_confirm_extend"
+                            string="Xác nhận Gia hạn"
+                            type="object"
+                            class="btn-primary"
+                            invisible="mode != 'extend'"/>
+                    <button string="Đóng" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

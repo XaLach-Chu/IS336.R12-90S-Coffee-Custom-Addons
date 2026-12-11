@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="trace_home_template" name="90S Coffee - Cổng Truy xuất Nguồn gốc Farm-to-Cup">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <section class="py-5" style="background: linear-gradient(135deg, #3E2723 0%, #5D4037 100%); color: #FFF8F0;">
+                    <div class="container text-center">
+                        <span class="badge rounded-pill px-3 py-2 mb-3" style="background:#D4A373; color:#2D1B14; font-weight:600;">90S COFFEE • FARM-TO-CUP TRACEABILITY</span>
+                        <h1 class="display-5 fw-bold mb-3">Truy Xuất Nguồn Gốc Lô Rang Cà Phê</h1>
+                        <p class="lead mb-4">Nhập mã lô in trên bao bì hoặc quét mã QR để xem vùng nguyên liệu, ngày rang, kiểm định QC Cupping SCA và hướng dẫn pha chế chuẩn.</p>
+                        <form action="/trace" method="get" class="row justify-content-center g-2">
+                            <div class="col-md-5">
+                                <input type="text" name="code" class="form-control form-control-lg" placeholder="Nhập mã lô (VD: ROAST-2026-0001)..." required="required"/>
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-lg px-4" style="background:#D4A373; color:#2D1B14; font-weight:700;">Tra cứu ngay</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+                <section class="py-5 bg-light">
+                    <div class="container">
+                        <h3 class="fw-bold mb-4" style="color:#3E2723;">Các Mẻ Rang Đạt Chuẩn Gần Nhất</h3>
+                        <div class="row g-4">
+                            <t t-foreach="recent_batches" t-as="b">
+                                <div class="col-md-4">
+                                    <div class="card h-100 shadow-sm border-0">
+                                        <div class="card-body">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span class="badge" style="background:#4E342E;"><t t-esc="b.name"/></span>
+                                                <span class="badge bg-success">SCA <t t-esc="b.latest_cupping_score"/>/100</span>
+                                            </div>
+                                            <h5 class="card-title fw-bold" style="color:#3E2723;"><t t-esc="b.product_id.name"/></h5>
+                                            <p class="card-text small text-muted mb-2">
+                                                Ngày rang: <t t-esc="b.roast_date" t-options='{"widget": "date"}'/> • Hao hụt: <t t-esc="b.loss_rate_pct"/>%
+                                            </p>
+                                            <a t-attf-href="/trace/#{b.name}" class="btn btn-sm btn-outline-dark">Xem hồ sơ Farm-to-Cup →</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="trace_detail_template" name="90S Coffee - Chi tiết Truy xuất Mẻ Rang">
+        <t t-call="website.layout">
+            <div id="wrap" class="py-5" style="background:#FAF6F0;">
+                <div class="container">
+                    <div class="mb-3">
+                        <a href="/trace" class="text-decoration-none" style="color:#5D4037;">← Quay lại tra cứu lô rang</a>
+                    </div>
+                    <div class="card shadow border-0 overflow-hidden">
+                        <div class="p-4 text-white" style="background: linear-gradient(135deg, #3E2723, #6D4C41);">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <span class="badge mb-2" style="background:#D4A373; color:#2D1B14;">XÁC THỰC CHÍNH HÃNG 90S COFFEE</span>
+                                    <h1 class="h2 fw-bold mb-1"><t t-esc="batch.product_id.name"/></h1>
+                                    <div class="opacity-75">Mã lô rang: <strong><t t-esc="batch.name"/></strong> • Hồ sơ: <t t-esc="batch.profile_id.name"/></div>
+                                </div>
+                                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                    <img t-if="batch.qr_code_image" t-att-src="image_data_uri(batch.qr_code_image)" class="bg-white p-2 rounded" style="width:110px; height:110px;"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-4 mb-4">
+                                <div class="col-md-3">
+                                    <div class="p-3 rounded bg-light h-100">
+                                        <div class="small text-muted">Vùng nguyên liệu</div>
+                                        <div class="fw-bold mt-1"><t t-esc="origin_label"/></div>
+                                        <div class="small text-muted mt-1" t-if="batch.vendor_id">NCC: <t t-esc="batch.vendor_id.name"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="p-3 rounded bg-light h-100">
+                                        <div class="small text-muted">Ngày rang &amp; Hạn dùng</div>
+                                        <div class="fw-bold mt-1"><t t-esc="batch.roast_date" t-options='{"widget": "date"}'/></div>
+                                        <div class="small text-muted mt-1">HSD: <t t-esc="batch.expiry_date"/></div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="p-3 rounded bg-light h-100">
+                                        <div class="small text-muted">Cấp độ rang &amp; Hao hụt</div>
+                                        <div class="fw-bold mt-1"><t t-esc="roast_label"/></div>
+                                        <div class="small text-muted mt-1"><t t-esc="batch.roast_temp_c"/>°C • <t t-esc="batch.roast_duration_min"/>p • Hao hụt <t t-esc="batch.loss_rate_pct"/>%</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="p-3 rounded h-100" style="background:#E8F5E9;">
+                                        <div class="small text-success fw-bold">Chứng nhận QC Cupping (SCA)</div>
+                                        <div class="h3 fw-bold text-success mb-0 mt-1"><t t-esc="batch.latest_cupping_score"/> / 100</div>
+                                        <div class="small text-dark"><t t-esc="grade_label"/></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <h5 class="fw-bold" style="color:#3E2723;">Hương vị &amp; Gợi ý Pha chế</h5>
+                                    <p><strong>Ghi chú hương vị (Tasting Notes):</strong><br/><t t-esc="batch.profile_id.tasting_notes"/></p>
+                                    <p><strong>Hướng dẫn pha chế chuẩn:</strong><br/><t t-esc="batch.profile_id.brewing_guide"/></p>
+                                    <p t-if="batch.production_id" class="small text-muted">Liên kết Lệnh sản xuất ERP: <strong><t t-esc="batch.production_id.name"/></strong></p>
+                                </div>
+                                <div class="col-md-6" t-if="cupping">
+                                    <h5 class="fw-bold" style="color:#3E2723;">Chi tiết Điểm Cảm quan SCA (<t t-esc="cupping.name"/>)</h5>
+                                    <table class="table table-sm table-striped">
+                                        <tbody>
+                                            <tr><td>Hương thơm (Fragrance/Aroma)</td><td class="text-end fw-bold"><t t-esc="cupping.score_fragrance"/> / 10</td></tr>
+                                            <tr><td>Hương vị (Flavor)</td><td class="text-end fw-bold"><t t-esc="cupping.score_flavor"/> / 10</td></tr>
+                                            <tr><td>Hậu vị (Aftertaste)</td><td class="text-end fw-bold"><t t-esc="cupping.score_aftertaste"/> / 10</td></tr>
+                                            <tr><td>Độ chua thanh (Acidity)</td><td class="text-end fw-bold"><t t-esc="cupping.score_acidity"/> / 10</td></tr>
+                                            <tr><td>Thể chất (Body) &amp; Cân bằng (Balance)</td><td class="text-end fw-bold"><t t-esc="cupping.score_body"/> / <t t-esc="cupping.score_balance"/></td></tr>
+                                            <tr><td>Độ ẩm hạt sau rang / Hạt lỗi</td><td class="text-end fw-bold"><t t-esc="cupping.moisture_pct"/>% / <t t-esc="cupping.defect_count"/> hạt</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="trace_not_found_template" name="90S Coffee - Không tìm thấy mã lô">
+        <t t-call="website.layout">
+            <div id="wrap" class="py-5 text-center">
+                <div class="container">
+                    <h2 class="text-danger fw-bold">Không tìm thấy mã lô "<t t-esc="searched_code"/>"</h2>
+                    <p class="text-muted">Vui lòng kiểm tra lại mã lô in trên bao bì 90S Coffee hoặc chọn một mẻ rang mẫu bên dưới.</p>
+                    <a href="/trace" class="btn btn-dark mt-2">Quay lại trang tra cứu</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
