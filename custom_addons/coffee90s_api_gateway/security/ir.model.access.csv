@@ -1,6 +1,0 @@
-id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_coffee90s_api_token_user,coffee90s.api.token user,model_coffee90s_api_token,group_api_gateway_user,1,0,0,0
-access_coffee90s_api_token_admin,coffee90s.api.token admin,model_coffee90s_api_token,group_api_gateway_admin,1,1,1,1
-access_coffee90s_api_log_user,coffee90s.api.log user,model_coffee90s_api_log,group_api_gateway_user,1,0,0,0
-access_coffee90s_api_log_admin,coffee90s.api.log admin,model_coffee90s_api_log,group_api_gateway_admin,1,1,1,1
-access_coffee90s_api_token_wizard_admin,coffee90s.api.token.wizard admin,model_coffee90s_api_token_wizard,group_api_gateway_admin,1,1,1,1

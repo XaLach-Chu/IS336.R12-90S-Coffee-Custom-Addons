@@ -1,11 +1,11 @@
-Name,Company Type,Street,City,Country,Phone,Email,Tax ID,Tags,Pricelist
-Quán Cà Phê Hẻm Xưa,Company,"42/8 Võ Văn Tần, Quận 3",TP. Hồ Chí Minh,Vietnam,0901 234 001,hemxua@90s-client.vn,0315000001,"VIP,Quán cà phê",Giá VIP
-Chuỗi Cà Phê Góc Phố,Company,"189 Phan Xích Long, Q. Phú Nhuận",TP. Hồ Chí Minh,Vietnam,0901 234 002,gocpho@90s-client.vn,0315000002,"VIP,Quán cà phê",Giá VIP
-Specialty Coffee House,Company,"68 Tràng Thi, Q. Hoàn Kiếm",Hà Nội,Vietnam,0901 234 003,specialty.hn@90s-client.vn,0115000003,"VIP,Quán cà phê",Giá VIP
-Cà Phê Sân Vườn Ánh Dương,Company,"125 Đại lộ Bình Dương, P. Phú Hòa",Thủ Dầu Một - Bình Dương,Vietnam,0901 234 004,anhduong@90s-client.vn,3715000004,Quán cà phê,Giá bán lẻ
-Đại lý Cà Phê Thành Đạt,Company,"312 Phạm Văn Thuận, P. Thống Nhất",Biên Hòa - Đồng Nai,Vietnam,0901 234 005,thanhdat@90s-client.vn,3615000005,Đại lý,Giá Đại lý
-Đại lý Cà Phê Minh Phát,Company,"88 Nguyễn Văn Linh, Q. Hải Châu",Đà Nẵng,Vietnam,0901 234 006,minhphat@90s-client.vn,0415000006,Đại lý,Giá Đại lý
-Cửa hàng Tiện Lợi An Phú,Company,"25 Song Hành, P. An Phú, TP. Thủ Đức",TP. Hồ Chí Minh,Vietnam,0901 234 007,anphu@90s-client.vn,0315000007,Đại lý,Giá Đại lý
-Thương hiệu Cà Phê Rừng Xanh,Company,"74 Thảo Điền, TP. Thủ Đức",TP. Hồ Chí Minh,Vietnam,0901 234 008,rungxanh@90s-client.vn,0315000008,OEM,Giá OEM - Rang gia công
-Nhà hàng Hương Việt,Company,"19 Hai Bà Trưng, Q. Ninh Kiều",Cần Thơ,Vietnam,0901 234 009,huongviet@90s-client.vn,1815000009,HoReCa,Giá bán lẻ
-Khách lẻ - Sàn TMĐT,Company,"585/12/18 Quốc Lộ 13, TP. Thủ Đức",TP. Hồ Chí Minh,Vietnam,0901 234 010,online@90s-client.vn,,Kênh online,Giá bán lẻ
+﻿External ID,Name,Is a Company,Street,City,Country,Phone,Email,Tax ID,Tags,Customer Payment Terms
+kh_hemxua,Quán Cà Phê Hẻm Xưa,TRUE,(địa chỉ giả lập),Hồ Chí Minh,Vietnam,0900 000 001,sales@hemxua.example.com,0315000001,"VIP,Quán cà phê",30 Days
+kh_gocpho,Chuỗi Cà Phê Góc Phố,TRUE,(địa chỉ giả lập),Hồ Chí Minh,Vietnam,0900 000 002,sales@gocpho.example.com,0315000002,"VIP,Quán cà phê",30 Days
+kh_specialty,Specialty Coffee House,TRUE,(địa chỉ giả lập),Hà Nội,Vietnam,0900 000 003,sales@specialty.example.com,0115000003,"VIP,Quán cà phê",30 Days
+kh_anhduong,Cà Phê Sân Vườn Ánh Dương,TRUE,(địa chỉ giả lập),Bình Dương,Vietnam,0900 000 004,sales@anhduong.example.com,3715000004,Quán cà phê,15 Days
+kh_thanhdat,Đại lý Cà Phê Thành Đạt,TRUE,(địa chỉ giả lập),Đồng Nai,Vietnam,0900 000 005,sales@thanhdat.example.com,3615000005,Đại lý,45 Days
+kh_minhphat,Đại lý Cà Phê Minh Phát,TRUE,(địa chỉ giả lập),Đà Nẵng,Vietnam,0900 000 006,sales@minhphat.example.com,0415000006,Đại lý,45 Days
+kh_anphu,Cửa hàng Tiện Lợi An Phú,TRUE,(địa chỉ giả lập),Hồ Chí Minh,Vietnam,0900 000 007,sales@anphu.example.com,0315000007,Đại lý,30 Days
+kh_rungxanh,Thương hiệu Cà Phê Rừng Xanh,TRUE,(địa chỉ giả lập),Hồ Chí Minh,Vietnam,0900 000 008,sales@rungxanh.example.com,0315000008,OEM,30 Days
+kh_huongviet,Nhà hàng Hương Việt,TRUE,(địa chỉ giả lập),Cần Thơ,Vietnam,0900 000 009,sales@huongviet.example.com,1815000009,HoReCa,15 Days
+kh_santmdt,Khách lẻ - Sàn TMĐT,TRUE,(địa chỉ giả lập),Hồ Chí Minh,Vietnam,0900 000 010,sales@santmdt.example.com,0315000010,Kênh online,Immediate Payment

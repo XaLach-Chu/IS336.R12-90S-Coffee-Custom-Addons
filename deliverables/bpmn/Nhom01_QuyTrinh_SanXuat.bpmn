@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_SanXuat" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.0.0">
+  <bpmn:collaboration id="Collab_SanXuat">
+    <bpmn:participant id="Pool_90S" name="Doanh nghiệp 90S Coffee" processRef="Proc_Pool_90S" />
+  </bpmn:collaboration>
+  <bpmn:process id="Proc_Pool_90S" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Pool_90S">
+      <bpmn:lane id="Lane_KH" name="Kế hoạch sản xuất">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M01</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M02</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G1m</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M04</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M10</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Kho" name="Kho">
+        <bpmn:flowNodeRef>M03</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M05</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M09</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_SX" name="Xưởng sản xuất">
+        <bpmn:flowNodeRef>M06</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>M07</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_QC" name="Kiểm soát chất lượng">
+        <bpmn:flowNodeRef>M08</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G2</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>G2m</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Có nhu cầu sản xuất">
+      <bpmn:outgoing>Flow_Start_M01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="M01" name="M01 Xác định nhu cầu sản xuất">
+      <bpmn:incoming>Flow_Start_M01</bpmn:incoming>
+      <bpmn:outgoing>Flow_M01_M02</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="M02" name="M02 Kiểm tra BoM và nguyên vật liệu">
+      <bpmn:incoming>Flow_M01_M02</bpmn:incoming>
+      <bpmn:outgoing>Flow_M02_G1</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G1" name="Đủ nguyên vật liệu?">
+      <bpmn:incoming>Flow_M02_G1</bpmn:incoming>
+      <bpmn:outgoing>Flow_G1_G1m</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G1_M03</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="M03" name="M03 Tạo nhu cầu mua NVL (sang P2P)">
+      <bpmn:incoming>Flow_G1_M03</bpmn:incoming>
+      <bpmn:outgoing>Flow_M03_G1m</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G1m">
+      <bpmn:incoming>Flow_G1_G1m</bpmn:incoming>
+      <bpmn:incoming>Flow_M03_G1m</bpmn:incoming>
+      <bpmn:outgoing>Flow_G1m_M04</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="M04" name="M04 Xác nhận lệnh sản xuất">
+      <bpmn:incoming>Flow_G1m_M04</bpmn:incoming>
+      <bpmn:outgoing>Flow_M04_M05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="M05" name="M05 Cấp phát nguyên vật liệu">
+      <bpmn:incoming>Flow_M04_M05</bpmn:incoming>
+      <bpmn:outgoing>Flow_M05_M06</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="M06" name="M06 Thực hiện công đoạn (work order)">
+      <bpmn:incoming>Flow_M05_M06</bpmn:incoming>
+      <bpmn:outgoing>Flow_M06_M08</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="M08" name="M08 Kiểm tra chất lượng thành phẩm">
+      <bpmn:incoming>Flow_M06_M08</bpmn:incoming>
+      <bpmn:outgoing>Flow_M08_G2</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G2" name="Thành phẩm đạt?">
+      <bpmn:incoming>Flow_M08_G2</bpmn:incoming>
+      <bpmn:outgoing>Flow_G2_G2m</bpmn:outgoing>
+      <bpmn:outgoing>Flow_G2_M07</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="M07" name="M07 Ghi nhận hao hụt (Scrap)">
+      <bpmn:incoming>Flow_G2_M07</bpmn:incoming>
+      <bpmn:outgoing>Flow_M07_G2m</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="G2m">
+      <bpmn:incoming>Flow_G2_G2m</bpmn:incoming>
+      <bpmn:incoming>Flow_M07_G2m</bpmn:incoming>
+      <bpmn:outgoing>Flow_G2m_M09</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="M09" name="M09 Nhập kho thành phẩm">
+      <bpmn:incoming>Flow_G2m_M09</bpmn:incoming>
+      <bpmn:outgoing>Flow_M09_M10</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="M10" name="M10 Tính giá thành (MO Overview)">
+      <bpmn:incoming>Flow_M09_M10</bpmn:incoming>
+      <bpmn:outgoing>Flow_M10_End</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="End" name="Hoàn tất lệnh sản xuất">
+      <bpmn:incoming>Flow_M10_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_M01" sourceRef="Start" targetRef="M01" />
+    <bpmn:sequenceFlow id="Flow_M01_M02" sourceRef="M01" targetRef="M02" />
+    <bpmn:sequenceFlow id="Flow_M02_G1" sourceRef="M02" targetRef="G1" />
+    <bpmn:sequenceFlow id="Flow_G1_G1m" name="Đủ" sourceRef="G1" targetRef="G1m" />
+    <bpmn:sequenceFlow id="Flow_G1_M03" name="Thiếu" sourceRef="G1" targetRef="M03" />
+    <bpmn:sequenceFlow id="Flow_M03_G1m" sourceRef="M03" targetRef="G1m" />
+    <bpmn:sequenceFlow id="Flow_G1m_M04" sourceRef="G1m" targetRef="M04" />
+    <bpmn:sequenceFlow id="Flow_M04_M05" sourceRef="M04" targetRef="M05" />
+    <bpmn:sequenceFlow id="Flow_M05_M06" sourceRef="M05" targetRef="M06" />
+    <bpmn:sequenceFlow id="Flow_M06_M08" sourceRef="M06" targetRef="M08" />
+    <bpmn:sequenceFlow id="Flow_M08_G2" sourceRef="M08" targetRef="G2" />
+    <bpmn:sequenceFlow id="Flow_G2_G2m" name="Đạt" sourceRef="G2" targetRef="G2m" />
+    <bpmn:sequenceFlow id="Flow_G2_M07" name="Không đạt" sourceRef="G2" targetRef="M07" />
+    <bpmn:sequenceFlow id="Flow_M07_G2m" sourceRef="M07" targetRef="G2m" />
+    <bpmn:sequenceFlow id="Flow_M09_M10" sourceRef="M09" targetRef="M10" />
+    <bpmn:sequenceFlow id="Flow_M10_End" sourceRef="M10" targetRef="End" />
+    <bpmn:sequenceFlow id="Flow_G2m_M09" sourceRef="G2m" targetRef="M09" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_SanXuat">
+    <bpmndi:BPMNPlane id="Plane_SanXuat" bpmnElement="Collab_SanXuat">
+      <bpmndi:BPMNShape id="Shape_Pool_90S" bpmnElement="Pool_90S" isHorizontal="true">
+        <dc:Bounds x="30" y="20" width="3090" height="560" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_KH" bpmnElement="Lane_KH" isHorizontal="true">
+        <dc:Bounds x="60" y="20" width="3060" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Kho" bpmnElement="Lane_Kho" isHorizontal="true">
+        <dc:Bounds x="60" y="160" width="3060" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_SX" bpmnElement="Lane_SX" isHorizontal="true">
+        <dc:Bounds x="60" y="300" width="3060" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_QC" bpmnElement="Lane_QC" isHorizontal="true">
+        <dc:Bounds x="60" y="440" width="3060" height="140" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="Start">
+        <dc:Bounds x="137" y="72" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="90" y="112" width="130" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_M01" bpmnElement="M01">
+        <dc:Bounds x="270" y="52" width="150" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_M02" bpmnElement="M02">
+        <dc:Bounds x="460" y="52" width="150" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_G1" bpmnElement="G1" isMarkerVisible="true">
+        <dc:Bounds x="700" y="65" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="660" y="21" width="130" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_M03" bpmnElement="M03">
+        <dc:Bounds x="840" y="192" width="150" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_G1m" bpmnElement="G1m" isMarkerVisible="true">
+        <dc:Bounds x="1080" y="65" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_M04" bpmnElement="M04">
+        <dc:Bounds x="1220" y="52" width="150" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_M05" bpmnElement="M05">
+        <dc:Bounds x="1410" y="192" width="150" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_M06" bpmnElement="M06">
+        <dc:Bounds x="1600" y="332" width="150" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_M08" bpmnElement="M08">
+        <dc:Bounds x="1790" y="472" width="150" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_G2" bpmnElement="G2" isMarkerVisible="true">
+        <dc:Bounds x="2030" y="485" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1990" y="539" width="130" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_M07" bpmnElement="M07">
+        <dc:Bounds x="2170" y="332" width="150" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_G2m" bpmnElement="G2m" isMarkerVisible="true">
+        <dc:Bounds x="2410" y="485" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_M09" bpmnElement="M09">
+        <dc:Bounds x="2550" y="192" width="150" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_M10" bpmnElement="M10">
+        <dc:Bounds x="2740" y="52" width="150" height="76" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End" bpmnElement="End">
+        <dc:Bounds x="2987" y="72" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2940" y="112" width="130" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_Start_M01" bpmnElement="Flow_Start_M01">
+        <di:waypoint x="173" y="90" />
+        <di:waypoint x="270" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_M01_M02" bpmnElement="Flow_M01_M02">
+        <di:waypoint x="420" y="90" />
+        <di:waypoint x="460" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_M02_G1" bpmnElement="Flow_M02_G1">
+        <di:waypoint x="610" y="90" />
+        <di:waypoint x="700" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_G1_G1m" bpmnElement="Flow_G1_G1m">
+        <di:waypoint x="750" y="90" />
+        <di:waypoint x="1080" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_G1_M03" bpmnElement="Flow_G1_M03">
+        <di:waypoint x="725" y="115" />
+        <di:waypoint x="725" y="230" />
+        <di:waypoint x="840" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_M03_G1m" bpmnElement="Flow_M03_G1m">
+        <di:waypoint x="990" y="230" />
+        <di:waypoint x="1105" y="230" />
+        <di:waypoint x="1105" y="115" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_G1m_M04" bpmnElement="Flow_G1m_M04">
+        <di:waypoint x="1130" y="90" />
+        <di:waypoint x="1220" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_M04_M05" bpmnElement="Flow_M04_M05">
+        <di:waypoint x="1370" y="90" />
+        <di:waypoint x="1378" y="90" />
+        <di:waypoint x="1378" y="230" />
+        <di:waypoint x="1410" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_M05_M06" bpmnElement="Flow_M05_M06">
+        <di:waypoint x="1560" y="230" />
+        <di:waypoint x="1568" y="230" />
+        <di:waypoint x="1568" y="370" />
+        <di:waypoint x="1600" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_M06_M08" bpmnElement="Flow_M06_M08">
+        <di:waypoint x="1750" y="370" />
+        <di:waypoint x="1758" y="370" />
+        <di:waypoint x="1758" y="510" />
+        <di:waypoint x="1790" y="510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_M08_G2" bpmnElement="Flow_M08_G2">
+        <di:waypoint x="1940" y="510" />
+        <di:waypoint x="2030" y="510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_G2_G2m" bpmnElement="Flow_G2_G2m">
+        <di:waypoint x="2080" y="510" />
+        <di:waypoint x="2410" y="510" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_G2_M07" bpmnElement="Flow_G2_M07">
+        <di:waypoint x="2055" y="485" />
+        <di:waypoint x="2055" y="370" />
+        <di:waypoint x="2170" y="370" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_M07_G2m" bpmnElement="Flow_M07_G2m">
+        <di:waypoint x="2320" y="370" />
+        <di:waypoint x="2435" y="370" />
+        <di:waypoint x="2435" y="485" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_M09_M10" bpmnElement="Flow_M09_M10">
+        <di:waypoint x="2700" y="230" />
+        <di:waypoint x="2708" y="230" />
+        <di:waypoint x="2708" y="90" />
+        <di:waypoint x="2740" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_M10_End" bpmnElement="Flow_M10_End">
+        <di:waypoint x="2890" y="90" />
+        <di:waypoint x="2987" y="90" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_G2m_M09" bpmnElement="Flow_G2m_M09">
+        <di:waypoint x="2460" y="510" />
+        <di:waypoint x="2518" y="510" />
+        <di:waypoint x="2518" y="230" />
+        <di:waypoint x="2550" y="230" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
