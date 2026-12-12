@@ -1,0 +1,74 @@
+{
+  "name": "B9.2 - 90S Coffee: Daily Stock -> Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 24 }]
+        }
+      },
+      "id": "node-schedule",
+      "name": "Schedule Trigger (Daily)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://edu-uit-erp-90s-coffee.odoo.com/json/2/stock.quant/search_read",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-Odoo-Database", "value": "edu-uit-erp-90s-coffee" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"domain\": [[\"location_id.usage\", \"=\", \"internal\"]],\n  \"fields\": [\"product_id\", \"location_id\", \"quantity\"]\n}",
+        "options": {}
+      },
+      "id": "node-odoo-quant",
+      "name": "HTTP Request (Read stock.quant)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "odoo-bearer-placeholder",
+          "name": "Odoo JSON-2 Bearer"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "mode": "id", "value": "YOUR_GOOGLE_SHEET_ID" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "TonKho" }
+      },
+      "id": "node-gsheets",
+      "name": "Google Sheets (Update Stock)",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [760, 300],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "gsheets-cred-placeholder",
+          "name": "Google Sheets OAuth2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Schedule Trigger (Daily)": {
+      "main": [[{ "node": "HTTP Request (Read stock.quant)", "type": "main", "index": 0 }]]
+    },
+    "HTTP Request (Read stock.quant)": {
+      "main": [[{ "node": "Google Sheets (Update Stock)", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

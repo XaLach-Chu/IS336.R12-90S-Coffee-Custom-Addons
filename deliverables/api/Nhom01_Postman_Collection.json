@@ -1,0 +1,217 @@
+{
+  "info": {
+    "name": "90S Coffee - Odoo 20 JSON-2 API (B8)",
+    "_postman_id": "905c0ffee-b8-json2-api-collection",
+    "description": "Bo request JSON-2 API cho do an ERP Nhom 01 (90S Coffee). Dung bien moi truong {{base_url}}, {{database}}, {{api_key}} (type: secret). Khong dan API key truc tiep vao request.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{api_key}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. P2P - Chau Gia An (24520037)",
+      "item": [
+        {
+          "name": "1.1 Create RFQ (purchase.order/create)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Odoo-Database", "value": "{{database}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vals_list\": [\n    {\n      \"partner_id\": 10,\n      \"order_line\": [\n        [0, 0, {\n          \"product_id\": 1,\n          \"product_qty\": 10,\n          \"price_unit\": 95000\n        }]\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/purchase.order/create",
+              "host": ["{{base_url}}"],
+              "path": ["json", "2", "purchase.order", "create"]
+            }
+          }
+        },
+        {
+          "name": "1.2 Confirm PO (purchase.order/button_confirm)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Odoo-Database", "value": "{{database}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [{{po_id}}]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/purchase.order/button_confirm",
+              "host": ["{{base_url}}"],
+              "path": ["json", "2", "purchase.order", "button_confirm"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. O2C - Le Phong Nha (24521222)",
+      "item": [
+        {
+          "name": "2.1 Create Quotation (sale.order/create)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Odoo-Database", "value": "{{database}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vals_list\": [\n    {\n      \"partner_id\": 16,\n      \"order_line\": [\n        [0, 0, {\n          \"product_id\": 17,\n          \"product_uom_qty\": 4\n        }]\n      ]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/sale.order/create",
+              "host": ["{{base_url}}"],
+              "path": ["json", "2", "sale.order", "create"]
+            }
+          }
+        },
+        {
+          "name": "2.2 Confirm SO (sale.order/action_confirm)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Odoo-Database", "value": "{{database}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [{{so_id}}]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/sale.order/action_confirm",
+              "host": ["{{base_url}}"],
+              "path": ["json", "2", "sale.order", "action_confirm"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. San xuat - Nguyen Van Thuy Trang (24521818)",
+      "item": [
+        {
+          "name": "3.1 Create MO (mrp.production/create)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Odoo-Database", "value": "{{database}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vals_list\": [\n    {\n      \"product_id\": 15,\n      \"product_qty\": 10\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/mrp.production/create",
+              "host": ["{{base_url}}"],
+              "path": ["json", "2", "mrp.production", "create"]
+            }
+          }
+        },
+        {
+          "name": "3.2 Confirm MO (mrp.production/action_confirm)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Odoo-Database", "value": "{{database}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ids\": [{{mo_id}}]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/mrp.production/action_confirm",
+              "host": ["{{base_url}}"],
+              "path": ["json", "2", "mrp.production", "action_confirm"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Kho - Nguyen Phuoc An (24520064)",
+      "item": [
+        {
+          "name": "4.1 Read Stock Quant (stock.quant/search_read)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Odoo-Database", "value": "{{database}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domain\": [[\"location_id.usage\", \"=\", \"internal\"]],\n  \"fields\": [\"product_id\", \"location_id\", \"quantity\"],\n  \"limit\": 10\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/stock.quant/search_read",
+              "host": ["{{base_url}}"],
+              "path": ["json", "2", "stock.quant", "search_read"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Error Handling Demo (Co y gay loi)",
+      "item": [
+        {
+          "name": "5.1 Invalid Field (HTTP 500)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Odoo-Database", "value": "{{database}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domain\": [],\n  \"fields\": [\"product_uom_id\"],\n  \"limit\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/product.supplierinfo/search_read",
+              "host": ["{{base_url}}"],
+              "path": ["json", "2", "product.supplierinfo", "search_read"]
+            }
+          }
+        },
+        {
+          "name": "5.2 Missing Auth Header (HTTP 401)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Odoo-Database", "value": "{{database}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"domain\": [],\n  \"fields\": [\"name\"],\n  \"limit\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/json/2/res.partner/search_read",
+              "host": ["{{base_url}}"],
+              "path": ["json", "2", "res.partner", "search_read"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

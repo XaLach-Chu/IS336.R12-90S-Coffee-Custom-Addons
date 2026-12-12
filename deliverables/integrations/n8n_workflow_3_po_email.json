@@ -1,0 +1,44 @@
+{
+  "name": "B9.3 - 90S Coffee: PO Approved -> Email Vendor",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "90s-po-approved",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-po",
+      "name": "Webhook (Odoo PO Approved)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.partner_email || 'vendor@example.com' }}",
+        "subject": "=[90S Coffee] Don mua hang da duoc duyet: {{ $json.body.name }}",
+        "message": "=Kinh gui Nha cung cap {{ $json.body.partner_id[1] || $json.body.partner_id }},\n\nDon mua hang {{ $json.body.name }} (tong gia tri: {{ $json.body.amount_total }} VND) da duoc phe duyet. Ngay giao du kien: {{ $json.body.date_planned }}.\n\nTran trong,\n90S Coffee",
+        "options": {}
+      },
+      "id": "node-gmail",
+      "name": "Gmail (Notify Vendor)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [520, 300],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "gmail-cred-placeholder",
+          "name": "Gmail OAuth2"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook (Odoo PO Approved)": {
+      "main": [[{ "node": "Gmail (Notify Vendor)", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

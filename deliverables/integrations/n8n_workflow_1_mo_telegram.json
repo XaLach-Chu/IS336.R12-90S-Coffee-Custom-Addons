@@ -1,0 +1,78 @@
+{
+  "name": "B9.1 - 90S Coffee: MO Done -> Telegram + Odoo Log Note",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "90s-mo-done",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-mo",
+      "name": "Webhook (Odoo MO Done)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=Lệnh sản xuất {{ $json.body.name }} đã hoàn thành: {{ $json.body.product_qty }} {{ $json.body.product_id[1] || $json.body.product_id }}, phụ trách {{ $json.body.user_id[1] || $json.body.user_id }}.",
+        "additionalFields": {}
+      },
+      "id": "node-telegram-send",
+      "name": "Telegram (Send Message)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [500, 300],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-cred-placeholder",
+          "name": "90S Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://edu-uit-erp-90s-coffee.odoo.com/json/2/mrp.production/message_post",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Odoo-Database",
+              "value": "edu-uit-erp-90s-coffee"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"ids\": [{{ $('Webhook (Odoo MO Done)').item.json.body._id }}],\n  \"body\": \"Đã gửi thông báo Telegram: Lệnh sản xuất {{ $('Webhook (Odoo MO Done)').item.json.body.name }} đã hoàn thành ({{ $('Webhook (Odoo MO Done)').item.json.body.product_qty }}).\",\n  \"message_type\": \"comment\",\n  \"subtype_xmlid\": \"mail.mt_note\"\n}",
+        "options": {}
+      },
+      "id": "node-odoo-lognote",
+      "name": "HTTP Request (Odoo JSON-2 Log Note)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 300],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "odoo-bearer-placeholder",
+          "name": "Odoo JSON-2 Bearer"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Webhook (Odoo MO Done)": {
+      "main": [[{ "node": "Telegram (Send Message)", "type": "main", "index": 0 }]]
+    },
+    "Telegram (Send Message)": {
+      "main": [[{ "node": "HTTP Request (Odoo JSON-2 Log Note)", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}
